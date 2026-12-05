@@ -1,0 +1,47 @@
+@layer tokens {
+  :root {
+    /* Surfaces */
+    --color-bg: #f6f4ef;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #eeebe3;
+
+    /* Ink Hierarchy */
+    --color-ink: #111110;
+    --color-ink-muted: #57554f;
+    --color-ink-faint: #848179;
+
+    /* Borders & Accent */
+    --color-border: rgba(17, 17, 16, 0.12);
+    --color-border-strong: rgba(17, 17, 16, 0.24);
+    --color-accent: #111110;
+    --color-accent-ink: #f6f4ef;
+    --color-status-live: #15803d;
+    --color-focus: #111110;
+
+    /* Typography */
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Fluid Type Scale */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    --text-display: clamp(2.85rem, 2rem + 4.2vw, 5.25rem);
+
+    /* Spacing & Layout */
+    --container-max: 1320px;
+    --gutter: clamp(1.25rem, 3vw, 3rem);
+    --header-height: 76px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 180ms;
+    --duration-base: 420ms;
+    --duration-reveal: 760ms;
+  }
+}

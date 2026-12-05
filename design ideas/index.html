@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vergecraft Labs — Hero UI Prototype Gallery</title>
+  <link rel="stylesheet" href="./gallery/gallery.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Hero prototypes list">
+      <div class="sidebar-head">
+        <span class="kicker">VERGECRAFT LABS</span>
+        <h1 class="title">Hero Prototypes</h1>
+        <p class="subtitle">Hero-section-only vanilla JS concepts.</p>
+      </div>
+
+      <div id="prototype-list" class="prototype-list" role="listbox" aria-label="Available hero prototypes"></div>
+
+      <div class="sidebar-foot">
+        <p class="foot-note">Generate new concepts via <code>/hero-ui-workflow</code>.</p>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <header class="toolbar">
+        <div class="toolbar-meta">
+          <strong id="active-title">Loading…</strong>
+          <span id="active-direction" class="toolbar-desc"></span>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="viewport-group" role="group" aria-label="Preview viewport width">
+            <button type="button" class="vp-btn is-active" data-width="100%">Full</button>
+            <button type="button" class="vp-btn" data-width="1440px">1440</button>
+            <button type="button" class="vp-btn" data-width="1280px">1280</button>
+            <button type="button" class="vp-btn" data-width="768px">768</button>
+            <button type="button" class="vp-btn" data-width="390px">390</button>
+          </div>
+
+          <button type="button" id="reload-btn" class="action-btn">Reload</button>
+          <a id="open-direct" class="action-btn action-btn--primary" href="#" target="_blank" rel="noopener">
+            Open Full Tab ↗
+          </a>
+        </div>
+      </header>
+
+      <div class="canvas">
+        <div id="frame-wrap" class="frame-wrap">
+          <iframe id="preview-frame" title="Hero UI prototype preview"></iframe>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./gallery/gallery.js"></script>
+</body>
+</html>

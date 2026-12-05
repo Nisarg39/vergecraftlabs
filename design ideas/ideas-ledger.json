@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Master ledger of all Vergecraft Labs Hero UI ideas (proposed, previewed, built, or rejected). Always read before creating a new concept to prevent duplicates and track lineage.",
+  "statusValues": [
+    "planning",
+    "image_pending_approval",
+    "rejected_at_preview",
+    "approved_for_build",
+    "building",
+    "ready",
+    "rejected_after_build"
+  ],
+  "ideas": [
+    {
+      "slug": "_starter",
+      "title": "Modular Vanilla JS Starter",
+      "based_on": null,
+      "aesthetic_thesis": "Minimalist warm-paper editorial baseline scaffold for rapid hero prototyping.",
+      "layout_archetype": "Asymmetric 60/40 split with right-hand artifact card",
+      "signature_wow_moment": "Clean CSS-layered modular scaffold with staggered entrance",
+      "status": "ready",
+      "preview_image": null,
+      "prototype_path": "./hero-prototypes/_starter/index.html",
+      "outcome_notes": "Baseline template scaffold; excluded from creative inspiration so new concepts remain distinct.",
+      "updated_at": "2026-12-06"
+    }
+  ]
+}

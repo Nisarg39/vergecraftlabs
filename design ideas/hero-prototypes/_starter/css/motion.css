@@ -1,0 +1,49 @@
+@layer motion {
+  /* Progressive enhancement: elements are visible by default unless JS actively animates them */
+  html.js-motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-out-expo),
+      transform var(--duration-reveal) var(--ease-out-expo);
+    will-change: opacity, transform;
+  }
+
+  html.js-motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+  }
+
+  .slot-dot {
+    animation: slotPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes slotPulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.85);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js-motion-ready [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .slot-dot {
+      animation: none;
+    }
+
+    .btn {
+      transition: none;
+    }
+  }
+}

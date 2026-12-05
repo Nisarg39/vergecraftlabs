@@ -1,0 +1,15 @@
+{
+  "project": "Vergecraft Labs — Hero Section Prototypes",
+  "scope": "Hero Section Only (Navbar + Above-the-Fold Hero Experience)",
+  "prototypes": [
+    {
+      "slug": "_starter",
+      "title": "Modular Vanilla JS Starter",
+      "direction": "Clean multi-file baseline scaffold for rapid hero prototyping",
+      "path": "./hero-prototypes/_starter/index.html",
+      "status": "template",
+      "tags": ["starter", "modular-esm", "hero-only"],
+      "createdAt": "2026-12-06"
+    }
+  ]
+}

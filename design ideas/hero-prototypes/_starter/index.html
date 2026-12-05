@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vergecraft Labs — Hero Prototype Starter</title>
+  <meta
+    name="description"
+    content="Vergecraft Labs — From raw idea to shipped product. Working AI-powered v0.1 MVPs delivered in 5 to 7 days."
+  />
+
+  <!-- Typography CDN (replace or extend per Design Systems Architect spec) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular CSS Layers (never inline large stylesheets into HTML) -->
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+</head>
+<body>
+  <div class="hero-viewport">
+    <header class="site-header" data-reveal="header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-mark" aria-label="Vergecraft Labs">
+          <span class="brand-monogram" aria-hidden="true"></span>
+          <span class="brand-name">Vergecraft Labs</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#architect" class="nav-link">AI Architect</a>
+          <a href="#studio-builds" class="nav-link">Studio Builds</a>
+          <a href="#process" class="nav-link">Velocity</a>
+          <a href="#submit" class="nav-link nav-link--action">Submit Idea</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="hero-stage">
+      <section class="container hero-grid" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <div class="slot-badge" data-reveal="badge">
+            <span class="slot-dot" aria-hidden="true"></span>
+            <span data-slot-label>1 Free MVP Slot Open This Month</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title" data-reveal="headline">
+            From raw idea to <em>shipped product.</em>
+          </h1>
+
+          <p class="hero-subtitle" data-reveal="subtitle">
+            Vergecraft Labs turns early-stage founder concepts into working, AI-powered v0.1 MVPs
+            in 5–7 days. Built to test with real users, not pitch decks.
+          </p>
+
+          <div class="hero-actions" data-reveal="actions">
+            <a href="#architect" class="btn btn--primary" data-hero-action="architect">
+              <span>Test the AI Architect</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#submit" class="btn btn--secondary" data-hero-action="submit">
+              <span>Submit Your Idea</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-artifact" aria-label="Interactive Hero Centerpiece Placeholder" data-reveal="artifact">
+          <div class="artifact-chrome">
+            <span class="artifact-label">HERO CENTERPIECE MODULE</span>
+            <span class="artifact-meta" data-artifact-status>READY</span>
+          </div>
+          <div class="artifact-body">
+            <p class="artifact-note">
+              Modular starter scaffold. Clone <code>_starter</code> or invoke
+              <code>/hero-ui-workflow</code> to build an award-level hero prototype with custom
+              art direction, design tokens, choreography, and interactive centerpiece.
+            </p>
+            <div class="artifact-specs">
+              <div class="spec-cell">
+                <span class="spec-key">SCOPE</span>
+                <span class="spec-val">1 Core Workflow (v0.1)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-key">SPRINT</span>
+                <span class="spec-val">5–7 Days</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-key">INTAKE</span>
+                <span class="spec-val">Async Pitch Only</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Clean ES Module Entry (never dump application logic inline) -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
