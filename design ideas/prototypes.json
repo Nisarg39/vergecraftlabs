@@ -10,6 +10,15 @@
       "status": "template",
       "tags": ["starter", "modular-esm", "hero-only"],
       "createdAt": "2026-12-06"
+    },
+    {
+      "slug": "10-sculptural-3d-interlocking-hero-ui",
+      "title": "Vergecraft Labs — Aerospace Cryo-Slate & Electric Mint Hero",
+      "direction": "Futuristic AI Product Lab theme in Deep Aerospace Slate-Navy (#070C18) + Cryo-White (#F4F7FC) + Electric Mint (#34E89E) with Syne & JetBrains Mono typography, HUD telemetry framing, and arched VERGECRAFT LABS display",
+      "path": "./hero-prototypes/10-sculptural-3d-interlocking-hero-ui/index.html",
+      "status": "ready",
+      "tags": ["futuristic", "cryo-slate", "electric-mint", "gsap", "hero-only"],
+      "createdAt": "2026-12-06"
     }
   ]
 }

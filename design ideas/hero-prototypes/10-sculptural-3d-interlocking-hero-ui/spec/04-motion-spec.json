@@ -1,0 +1,70 @@
+{
+  "slug": "10-sculptural-3d-interlocking-hero-ui",
+  "motion_philosophy": "Inspired by bar-topas.ch's tactile physicality and intentional story pacing, refined to Vergecraft Labs' crisp architectural precision: zero floaty/sloppy bounces, zero blocking 3-second loaders. Every motion communicates state—curtain unveiling, weighted letter settle, damped 3D inertia, magnetic perimeter pull, and smooth 3-act monolith assembly.",
+  "easing_curves": {
+    "curtain_wipe": "expo.inOut",
+    "letter_rise": "back.out(1.35)",
+    "editorial_settle": "power4.out",
+    "magnetic_pull": "power3.out",
+    "magnetic_release": "elastic.out(1, 0.45)",
+    "three_d_damping_factor": 0.085
+  },
+  "entrance_choreography_le_1200ms": {
+    "total_duration_ms": 1180,
+    "progressive_failsafe_ms": 1400,
+    "steps": [
+      {
+        "t_ms": 0,
+        "duration_ms": 580,
+        "target": ".intro-curtain__panel (5 vertical emerald-pine lacquer panels)",
+        "animation": "yPercent: 0 -> -101, stagger: 0.045s, ease: expo.inOut, then display: none"
+      },
+      {
+        "t_ms": 180,
+        "duration_ms": 720,
+        "target": ".monumental-letter (each letter of VERGECRAFT)",
+        "animation": "yPercent: 105 -> 0, rotation: alternating ±7deg -> bespoke rest tilt (-2.5deg..+2deg), opacity: 0 -> 1, stagger: 0.032s, ease: back.out(1.35)"
+      },
+      {
+        "t_ms": 260,
+        "duration_ms": 880,
+        "target": "state.hero.enter (Three.js 3D Forge Core + 7 floating artifacts)",
+        "animation": "0 -> 1 (scale-in + subtle orbital settle into rest positions, ease: power3.out)"
+      },
+      {
+        "t_ms": 420,
+        "duration_ms": 560,
+        "target": ".hero-topbar > *, .hero-kicker > *",
+        "animation": "y: -22 -> 0, opacity: 0 -> 1, stagger: 0.05s, ease: power4.out"
+      },
+      {
+        "t_ms": 520,
+        "duration_ms": 600,
+        "target": ".hero-foot > *, .hero-stamp",
+        "animation": "y: 26 -> 0, opacity: 0 -> 1 (stamp: scale 0.6 -> 1, rotation -60 -> 0), stagger: 0.07s, ease: power4.out"
+      }
+    ]
+  },
+  "continuous_and_reactive_3d_physics": {
+    "ambient_motion": "Each of the 7 orbiting 3D studio artifacts has a unique harmonic float (y-amplitude 0.10–0.22 units, frequency 0.55–1.15 rad/s, phase offset) and slow axial drift rotation. Central Forge Core breathes gently along Y and rotates subtly.",
+    "mouse_parallax": "Pointer coordinates normalized to [-1, 1] drive damped target camera tilt (±0.18 rad yaw, ±0.10 rad pitch) plus differential depth-layer parallax on foreground vs. midground artifacts and the background SVG orbital watermark.",
+    "raycast_hover_impulse": "Three.js Raycaster checks pointer intersections against the 3D artifacts and central core. Hovering an artifact triggers a damped angular velocity impulse, scales it up smoothly (1.0 -> 1.14), boosts specular emissive rim, and displays its studio telemetry label inside the custom precision cursor ('01 / SCOPE', '02 / AI CORE', '03 / SHIPPED V0.1', '5-7 DAYS').",
+    "three_act_story_morph": {
+      "raw": "Central Forge Core expands into an open geometric icosahedral wireframe + floating nodes; orbiting artifacts widen radius by 1.18x.",
+      "architect": "Central Forge Core separates along vertical axis into 3 distinct hovering architectural modules (Core Workflow, AI Engine, Live Handover) with glowing vermilion connector rings, synchronized with the frosted-pine AI Blueprint Drawer.",
+      "shipped": "All 3 core modules lock cleanly together into a unified, sleek chamfered machined-aluminum, frosted-glass & vermilion studio prism with tight orbital symmetry."
+    }
+  },
+  "dom_micro_interactions": {
+    "magnetic_controls": "Studio seal, primary Submit Idea CTA, and stage switcher pills use gsap.quickTo magnetic pull (0.24x / 0.28y, capped <= 8px) with elastic.out(1, 0.45) release on desktop fine pointers.",
+    "tactile_letter_jelly": "Hovering individual letters of the monumental VERGECRAFT wordmark triggers a restrained physical spring lift (y: -0.08em, scaleY: 1.04, yoyo, 0.2s) with a warm highlight glint.",
+    "rotating_archival_stamp": "Continuous slow 28s linear CSS rotation on the circular studio stamp (pauses on prefers-reduced-motion).",
+    "live_slot_dot": "Subtle 2.4s radial breathing pulse on the vermilion availability indicator."
+  },
+  "performance_and_a11y": {
+    "gpu_only_properties": ["transform", "opacity", "clip-path"],
+    "dpr_clamp": "Math.min(window.devicePixelRatio, 2)",
+    "visibility_pause": "Pause Three.js requestAnimationFrame loop when document.hidden === true.",
+    "reduced_motion_fallback": "Under @media (prefers-reduced-motion: reduce), skip intro curtain, render one crisp static WebGL frame (no RAF loop), pause stamp rotation and dot pulse, preserve full interactive Blueprint Drawer and stage switching."
+  }
+}

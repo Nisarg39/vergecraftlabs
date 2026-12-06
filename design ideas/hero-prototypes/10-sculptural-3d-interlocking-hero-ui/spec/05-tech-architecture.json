@@ -1,0 +1,76 @@
+{
+  "slug": "10-sculptural-3d-interlocking-hero-ui",
+  "architecture_summary": "Zero-build-step modular vanilla HTML5, CSS @layer stylesheets, and ES-module JavaScript combining GSAP 3.12.7 (curtain/letter/perimeter choreography + magnetic cursor) with Three.js 0.170.0 WebGL2 (procedural PBR studio lighting, morphing 3-act Forge Core, 7 floating interactive studio artifacts, raycast hover physics, and graceful Canvas/SVG fallback).",
+  "asset_vs_code_split": {
+    "bespoke_local_assets": [
+      {
+        "file": "assets/orbital-watermark.svg",
+        "purpose": "Oversized tonal architectural orbital curves & registration rings rendered behind the monumental wordmark at 4.5% opacity with gentle cursor parallax."
+      },
+      {
+        "file": "assets/studio-stamp.svg",
+        "purpose": "Circular rotating archival Vergecraft Labs stamp ('VERGECRAFT LABS · V0.1 PRODUCT STUDIO · 5–7 DAY SPRINT ·') with crisp geometric core glyph."
+      },
+      {
+        "file": "assets/grain.svg",
+        "purpose": "Lightweight SVG feTurbulence micro-grain overlay giving the emerald-pine lacquer physical print materiality."
+      },
+      {
+        "file": "assets/studio-seal.svg",
+        "purpose": "Bespoke oval Vergecraft Labs geometric monogram seal for top-left perimeter anchor."
+      },
+      {
+        "file": "assets/fallback-monolith.svg",
+        "purpose": "Crisp isometric sculptural SVG fallback shown automatically if WebGL2 is disabled or unavailable."
+      }
+    ],
+    "live_coded_ui_and_webgl": [
+      "Three.js 0.170.0 procedural PBR 3D stage (js/scene-3d.js) using RoomEnvironment-style procedural PMREM lightmap + MeshPhysicalMaterial (frosted glass transmission, brushed anodized aluminum, matte signal-vermilion lacquer, brass wireframe) — zero heavy external .glb network dependencies and instant crisp 60fps rendering.",
+      "Semantic HTML5 landmarks (<header>, <nav>, <main>, <section>, single <h1>) + staggered interactive monumental wordmark spans.",
+      "Interactive 3-stage Forge Switcher & frosted-pine AI MVP Blueprint Drawer (js/blueprint-engine.js) + async pitch handoff state.",
+      "Custom desktop precision cursor + magnetic perimeter controls (js/cursor-magnetic.js).",
+      "GSAP 3.12.7 entrance curtain, letter-drop, and failsafe choreography (js/motion.js)."
+    ]
+  },
+  "pinned_cdn_stack": {
+    "estimated_total_js_gzip_kb": 189,
+    "budget_limit_kb": 220,
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    ],
+    "importmap": {
+      "gsap": "https://esm.sh/gsap@3.12.7",
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    },
+    "omitted_intentionally": [
+      "Lenis & ScrollTrigger (omitted to preserve lean payload since prototype is strictly 100svh Hero-Section-ONLY)",
+      "External .glb models (replaced with crisp procedural PBR Three.js geometries so startup is instantaneous with zero 404 risk and 100% Vergecraft Labs visual identity)",
+      "External icon libraries (replaced with hand-crafted inline/local SVGs < 2KB)"
+    ]
+  },
+  "modular_file_tree": [
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/index.html",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/css/reset.css",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/css/tokens.css",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/css/layout.css",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/css/components.css",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/css/motion.css",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/config.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/scene-3d.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/motion.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/cursor-magnetic.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/blueprint-engine.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/interactions.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/js/main.js",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/assets/orbital-watermark.svg",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/assets/studio-stamp.svg",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/assets/studio-seal.svg",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/assets/grain.svg",
+    "design ideas/hero-prototypes/10-sculptural-3d-interlocking-hero-ui/assets/fallback-monolith.svg"
+  ],
+  "progressive_enhancement_and_hygiene": {
+    "shared_state_contract": "Single local state object passed via module arguments (zero window.* pollution): { reducedMotion, stage: 'raw' | 'architect' | 'shipped', heroEnter: 0..1, pointer: { nx, ny }, hoveredArtifact: null | { id, label } }.",
+    "cdn_failure_resilience": "Static CSS never permanently hides hero text/CTAs. Reveal classes are gated by html.js-motion-ready plus a 1400ms visibility failsafe timer. Dynamic import() wrapped in try/catch so missing GSAP falls back to CSS reveals and missing Three.js/WebGL2 reveals assets/fallback-monolith.svg.",
+    "lifecycle_cleanup": "AbortController for all DOM/pointer/keyboard listeners, ResizeObserver for canvas sizing, visibilitychange listener pausing RAF when tab is hidden, and full Three.js geometry/material/renderer disposal on teardown."
+  }
+}

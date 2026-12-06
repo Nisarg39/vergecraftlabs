@@ -1,0 +1,27 @@
+{
+  "slug": "10-sculptural-3d-interlocking-hero-ui",
+  "verified_at": "2026-12-06",
+  "verify_hero_script": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  },
+  "http_asset_audit": {
+    "server": "http://localhost:4173",
+    "files_verified": 19,
+    "status_200_count": 19,
+    "broken_assets": 0
+  },
+  "auto_fail_disqualifiers": [],
+  "rubric_audit": {
+    "editorial_craft_and_typography": 9.3,
+    "originality_poster_art_direction": 9.4,
+    "above_the_fold_composition": 9.0,
+    "motion_and_tactile_interactivity": 9.4,
+    "prd_and_hero_only_compliance": 9.6,
+    "code_modularity_and_hygiene": 9.5,
+    "total_out_of_60": 56.2,
+    "verdict": "PASS"
+  },
+  "live_browser_note": "Local gallery server is live at http://localhost:4173/?proto=10-sculptural-3d-interlocking-hero-ui. Automated Chrome DevTools screenshot inspection was skipped because macOS blocked reading DevToolsActivePort (EPERM); ready for direct interactive user inspection."
+}

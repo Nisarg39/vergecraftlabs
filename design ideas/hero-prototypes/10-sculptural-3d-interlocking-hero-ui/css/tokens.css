@@ -1,0 +1,24 @@
+@layer tokens {
+  :root {
+    --color-cobalt: #070c18;
+    --color-cobalt-deep: #04070e;
+    --color-cobalt-dark: #0b1326;
+    --color-cream: #f4f7fc;
+    --color-cream-muted: rgba(220, 230, 245, 0.74);
+    --color-gold: #34e89e;
+    --color-gold-hover: #5ff2b6;
+    --color-ink-on-cream: #060913;
+    --color-ink-dark: #060913;
+    --color-border: rgba(220, 230, 245, 0.22);
+    --color-border-soft: rgba(220, 230, 245, 0.12);
+
+    --font-display: "Syne", system-ui, -apple-system, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --gutter: clamp(1.25rem, 3vw, 2.75rem);
+    --topbar-h: 74px;
+    --radius-pill: 999px;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}

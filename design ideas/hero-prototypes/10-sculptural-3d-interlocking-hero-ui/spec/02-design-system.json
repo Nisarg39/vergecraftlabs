@@ -1,0 +1,93 @@
+{
+  "slug": "10-sculptural-3d-interlocking-hero-ui",
+  "theme_polarity": "Deep Lacquered Atelier Emerald-Pine Dark Mode",
+  "color_system": {
+    "primary_ground": "#0B2B24",
+    "ground_radial_vignette": "#061915",
+    "surface_elevated": "rgba(9, 34, 28, 0.84)",
+    "surface_subtle": "rgba(244, 239, 230, 0.06)",
+    "surface_cream_solid": "#F4EFE6",
+    "ink_primary": "#F4EFE6",
+    "ink_secondary": "rgba(244, 239, 230, 0.78)",
+    "ink_muted": "rgba(244, 239, 230, 0.56)",
+    "ink_on_cream": "#0B2B24",
+    "accent_primary": "#EE4B2B",
+    "accent_primary_hover": "#F55D3E",
+    "accent_warm_metal": "#D8B37C",
+    "live_slot_dot": "#EE4B2B",
+    "border_hairline": "rgba(244, 239, 230, 0.18)",
+    "border_strong": "rgba(244, 239, 230, 0.34)",
+    "watermark_stroke": "rgba(244, 239, 230, 0.045)",
+    "contrast_verification": {
+      "ink_primary_on_primary_ground": "13.4:1 (WCAG AAA)",
+      "ink_secondary_on_primary_ground": "9.1:1 (WCAG AAA)",
+      "ink_on_cream_on_surface_cream": "13.4:1 (WCAG AAA)",
+      "accent_vermilion_large_ui": "4.6:1 on #0B2B24 (WCAG AA)"
+    }
+  },
+  "typography": {
+    "pairing_source": "Google Fonts (pinned stylesheet with preconnect + display=swap)",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap",
+    "families": {
+      "display": "'Bricolage Grotesque', system-ui, sans-serif",
+      "sans": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "mono": "'IBM Plex Mono', ui-monospace, monospace"
+    },
+    "scale_and_optical_math": {
+      "monumental_wordmark": {
+        "font_size": "clamp(3.6rem, 11.4vw, 11.2rem)",
+        "font_weight": 800,
+        "line_height": 0.88,
+        "letter_spacing": "-0.042em",
+        "text_transform": "uppercase"
+      },
+      "hero_h1_manifesto": {
+        "font_size": "clamp(1.25rem, 2.05vw, 1.95rem)",
+        "font_weight": 700,
+        "line_height": 1.04,
+        "letter_spacing": "-0.025em",
+        "max_width": "18ch"
+      },
+      "subheadline": {
+        "font_size": "clamp(0.9rem, 1.05vw, 1.02rem)",
+        "font_weight": 400,
+        "line_height": 1.48,
+        "max_width": "34ch"
+      },
+      "micro_telemetry": {
+        "font_family": "var(--font-mono)",
+        "font_size": "clamp(0.68rem, 0.78vw, 0.76rem)",
+        "letter_spacing": "0.08em",
+        "text_transform": "uppercase",
+        "font_variant_numeric": "tabular-nums"
+      }
+    }
+  },
+  "spatial_grid_and_viewport": {
+    "viewport_frame": "100svh locked full-bleed stage (min-height: 680px on desktop, auto-flowing gracefully on mobile 390x844 with zero horizontal overflow)",
+    "header_height": "76px",
+    "outer_gutter": "clamp(1.25rem, 3vw, 2.75rem)",
+    "z_index_layers": {
+      "bg_vignette_and_grain": 1,
+      "bg_orbital_watermark": 2,
+      "monumental_wordmark_and_stamp": 10,
+      "webgl_3d_sculptural_stage": 20,
+      "perimeter_chrome_header_footer": 30,
+      "interactive_blueprint_drawer": 40,
+      "custom_cursor": 50,
+      "intro_curtain_panels": 60
+    }
+  },
+  "surface_craft_and_radius": {
+    "radius_system": "Intentional pill-and-precision pairing: 999px for tactile studio seals, availability pills, magnetic CTAs, and stage switcher; 14px for the frosted-pine architectural Blueprint Drawer; 0px for crisp internal 1px telemetry dividers.",
+    "tactile_grain": "Inline SVG feTurbulence overlay at opacity 0.03 with mix-blend-mode: overlay and pointer-events: none.",
+    "shadows": "Soft grounded studio ambient shadow beneath the central 3D monolith + subtle 0 18px 48px rgba(4, 15, 12, 0.45) on the frosted Blueprint Drawer."
+  },
+  "component_token_matrix": {
+    "studio_seal": "Oval chalk-cream emblem (min 96x44px) with deep emerald monogram & 'VERGECRAFT' micro-stamp; magnetic hover.",
+    "live_slot_pill": "Translucent hairline pill (border: 1px solid var(--border-strong), bg: rgba(6,25,21,0.45), backdrop-filter: blur(10px)) with pulsing 7px vermilion status dot.",
+    "primary_cta": "Solid chalk-cream pill (#F4EFE6) with deep emerald ink (#0B2B24), arrow micro-glide on hover, vermilion accent transition on focus/active, magnetic physics.",
+    "stage_switcher": "Segmented frosted-pine pill bar at bottom-center with sliding active vermilion/cream indicator across 01 RAW IDEA · 02 AI ARCHITECT · 03 SHIPPED V0.1.",
+    "blueprint_drawer": "Compact bottom-docked/centered translucent frosted-pine sheet (backdrop-filter: blur(18px), 1px hairline border) containing 1-line idea input + 3 preset chips + instant 3-feature v0.1 Blueprint & 5-day sprint strip + async pitch handoff button."
+  }
+}

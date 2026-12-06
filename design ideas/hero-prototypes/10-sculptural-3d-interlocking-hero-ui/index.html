@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vergecraft Labs — From Raw Idea to Shipped Product</title>
+  <meta name="description" content="Vergecraft Labs is a boutique AI product studio turning early-stage founder ideas into working v0.1 MVPs in 5–7 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "gsap": "https://esm.sh/gsap@3.12.7",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="poster-curtain" data-poster-curtain aria-hidden="true">
+    <span class="poster-curtain__panel"></span>
+    <span class="poster-curtain__panel"></span>
+    <span class="poster-curtain__panel"></span>
+    <span class="poster-curtain__panel"></span>
+    <span class="poster-curtain__panel"></span>
+  </div>
+
+  <div class="studio-cursor" data-cursor aria-hidden="true">
+    <span class="studio-cursor__dot"></span>
+    <span class="studio-cursor__label" data-cursor-label></span>
+  </div>
+
+  <header class="poster-topbar" data-reveal-top>
+    <a class="studio-badge" href="#hero-poster" data-magnetic data-cursor-text="VERGECRAFT LABS" aria-label="Vergecraft Labs">
+      <img src="./assets/vergecraft-badge.svg" alt="Vergecraft Labs" width="166" height="42" />
+    </a>
+
+    <div class="poster-kicker" data-reveal-kicker aria-hidden="true">
+      <span>AI PRODUCT STUDIO</span>
+      <span class="poster-kicker__gold">V0.1 IN 5–7 DAYS</span>
+      <span>ASYNC LAB</span>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Primary action">
+      <button type="button" class="pill-cta" data-action="open-pitch" data-magnetic data-cursor-text="ASYNC PITCH">
+        <span>SUBMIT IDEA</span>
+        <span class="pill-cta__arrow" aria-hidden="true">↗</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero-poster" class="hero-poster" aria-labelledby="hero-title">
+      <canvas class="galaxy-bg-canvas" data-galaxy-canvas aria-hidden="true"></canvas>
+      <div class="poster-stage" data-poster-stage>
+        <div class="wordmark-wrap" aria-hidden="true">
+          <div class="wordmark-labs-crest" data-labs-crest>LABS</div>
+
+          <div class="wordmark-main" data-wordmark>
+            <span class="wm-char" style="--tilt: -11.5deg; --shift: 0.05em;">V</span>
+            <span class="wm-char" style="--tilt: -8.9deg; --shift: -0.25em;">E</span>
+            <span class="wm-char" style="--tilt: -6.4deg; --shift: -0.48em;">R</span>
+            <span class="wm-char" style="--tilt: -3.8deg; --shift: -0.63em;">G</span>
+            <span class="wm-char" style="--tilt: -1.3deg; --shift: -0.71em;">E</span>
+            <span class="wm-char" style="--tilt: 1.3deg; --shift: -0.71em;">C</span>
+            <span class="wm-char" style="--tilt: 3.8deg; --shift: -0.63em;">R</span>
+            <span class="wm-char" style="--tilt: 6.4deg; --shift: -0.48em;">A</span>
+            <span class="wm-char" style="--tilt: 8.9deg; --shift: -0.25em;">F</span>
+            <span class="wm-char" style="--tilt: 11.5deg; --shift: 0.05em;">T</span>
+          </div>
+
+          <div class="rotating-seal" data-rotating-seal>
+            <img src="./assets/labs-seal.svg" alt="" width="142" height="142" />
+          </div>
+        </div>
+
+        <div class="gl-stage-wrap" data-gl-wrap>
+          <canvas class="gl-canvas" data-gl-canvas aria-label="Interactive 3D quantum supercomputer core"></canvas>
+        </div>
+      </div>
+
+      <div class="poster-foot" data-reveal-foot>
+        <h1 id="hero-title" class="foot-headline">
+          FROM RAW IDEA<br />
+          TO SHIPPED<br />
+          PRODUCT.
+        </h1>
+
+        <button type="button" class="foot-cue" data-cursor-text="KNOW MORE">
+          <span>KNOW MORE</span>
+          <span class="foot-cue__line" aria-hidden="true"></span>
+        </button>
+
+        <div class="foot-cadence">
+          <p class="foot-cadence__sub">AI-POWERED V0.1 MVPS</p>
+          <p class="foot-cadence__gold">SHIPPED IN 5–7 DAYS</p>
+          <p class="foot-cadence__meta">1 CORE WORKFLOW · ASYNC STUDIO</p>
+        </div>
+      </div>
+
+      <div class="modal-backdrop" data-modal-backdrop hidden></div>
+
+      <aside class="studio-modal" data-pitch-modal aria-label="Async Pitch Submission" hidden>
+        <div class="studio-modal__head">
+          <div>
+            <p class="studio-modal__eyebrow">ASYNC PITCH FLOW · ZERO CALENDAR FRICTION</p>
+            <h2 class="studio-modal__title">Apply for the monthly Free MVP slot</h2>
+          </div>
+          <button type="button" class="modal-close" data-action="close-modals" aria-label="Close pitch form">✕</button>
+        </div>
+
+        <p class="modal-terms">1 Free MVP slot/month · 1 core workflow shipped in 5–7 days · Case study rights upon delivery · Paid fast-track available for strong non-winning pitches.</p>
+
+        <form class="pitch-form" data-pitch-form>
+          <label class="sr-only" for="pitch-idea">Your startup idea and path to first 10 users</label>
+          <textarea id="pitch-idea" class="modal-input" rows="3" placeholder="Outline your idea, core workflow, and how you reach your first 10 users..." required></textarea>
+          <div class="pitch-form__row">
+            <label class="sr-only" for="pitch-email">Founder email</label>
+            <input id="pitch-email" class="modal-input" type="email" placeholder="founder@company.com" required />
+            <button type="submit" class="modal-btn modal-btn--gold">Submit Pitch ↗</button>
+          </div>
+        </form>
+        <p class="pitch-status" data-pitch-status aria-live="polite"></p>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

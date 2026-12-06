@@ -10,3 +10,6 @@ node_modules/
 # Python cache (if run_hero_workflow.py is executed)
 __pycache__/
 *.pyc
+
+# Large screen recordings
+*.mov

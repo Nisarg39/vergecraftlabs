@@ -1,0 +1,110 @@
+{
+  "slug": "10-sculptural-3d-interlocking-hero-ui",
+  "voice_and_tone": "Serious, understated, confident, outcome-led product lab. Faceless studio ('Vergecraft Labs', 'we', 'our studio'). Zero exclamation marks, zero hype buzzwords, zero fake social proof, zero calendar/call booking links.",
+  "above_the_fold_reading_order": [
+    "1. Live Scarcity Status Pill (top-center): '01 FREE MVP SLOT · OPEN THIS MONTH'",
+    "2. Monumental Interlocking Wordmark + 3D Sculptural Forge Centerpiece: 'VERGECRAFT'",
+    "3. Bottom-Left Outcome Headline & Studio Essence: 'From raw idea to shipped product.' + 'Working, AI-powered v0.1 MVPs delivered in 5-7 days.'",
+    "4. Bottom-Center Interactive 3-Stage Story Switcher: '01 RAW IDEA' / '02 AI ARCHITECT' / '03 SHIPPED V0.1'",
+    "5. Top-Right Async Primary CTA: 'Submit Idea ↗' (paired with 'AI Architect' trigger)"
+  ],
+  "copy_deck": {
+    "studio_seal_label": "VERGECRAFT LABS",
+    "live_slot_badge": {
+      "text": "01 FREE MVP SLOT · OPEN THIS MONTH",
+      "aria_label": "One free MVP slot open this month"
+    },
+    "top_nav_links": [
+      { "label": "AI Architect", "action": "open-architect" },
+      { "label": "Submit Idea", "action": "open-pitch", "is_primary": true }
+    ],
+    "sub_kicker_strip": [
+      "BOUTIQUE AI PRODUCT LAB",
+      "V0.1 IN 5–7 DAYS",
+      "ASYNC STUDIO"
+    ],
+    "monumental_wordmark": "VERGECRAFT",
+    "rotating_stamp_text": "VERGECRAFT LABS · V0.1 PRODUCT STUDIO · 5–7 DAY SPRINT · ",
+    "hero_h1": "From raw idea to shipped product.",
+    "hero_subheadline": "We partner with early-stage founders and domain operators to ship working, AI-powered v0.1 MVPs in 5–7 days.",
+    "bottom_right_telemetry": {
+      "line_1": "1 CORE WORKFLOW · PUBLIC CASE STUDY TRADE",
+      "line_2": "01 FREE SLOT / MONTH · PAID FAST-TRACK OPEN"
+    },
+    "forge_stages": [
+      {
+        "id": "raw",
+        "index": "01",
+        "label": "Raw Idea",
+        "cursor_hint": "01 / WIREFRAME",
+        "caption": "One sentence. One core bottleneck worth validating."
+      },
+      {
+        "id": "architect",
+        "index": "02",
+        "label": "AI Architect",
+        "cursor_hint": "02 / BLUEPRINT",
+        "caption": "Scope 3 core v0.1 features and a 5-day build sprint."
+      },
+      {
+        "id": "shipped",
+        "index": "03",
+        "label": "Shipped v0.1",
+        "cursor_hint": "03 / LIVE PRODUCT",
+        "caption": "Live, testable software in real users' hands."
+      }
+    ],
+    "architect_drawer": {
+      "heading": "Interactive AI MVP Architect",
+      "placeholder": "Describe your startup idea in one sentence...",
+      "generate_cta": "Generate Blueprint",
+      "handoff_cta": "Submit Blueprint for Free Slot ↗",
+      "presets": [
+        {
+          "label": "Recruiter CV Triage",
+          "idea": "An AI triage workbench that scores engineering applicants against a live hiring rubric and drafts structured interview kits.",
+          "features": [
+            "Rubric-grounded candidate scoring & gap summary",
+            "One-click structured interview question pack",
+            "Exportable shortlist link for hiring managers"
+          ],
+          "sprint": "Day 1 Scope · Days 2–4 AI Engine & UI · Day 5 Live Handover"
+        },
+        {
+          "label": "Clinic Intake Router",
+          "idea": "An async patient pre-visit intake flow that structures symptoms into a clinician-ready brief before the appointment.",
+          "features": [
+            "Adaptive mobile symptom intake questionnaire",
+            "Structured SOAP-style clinician summary output",
+            "Urgency flagging & intake status queue"
+          ],
+          "sprint": "Day 1 Scope · Days 2–5 Workflow & Summary AI · Day 6 Live Handover"
+        },
+        {
+          "label": "Freight Quote Extractor",
+          "idea": "A tool that parses messy PDF carrier rate sheets and generates side-by-side margin quotes for logistics brokers.",
+          "features": [
+            "PDF rate-sheet ingestion & lane normalization",
+            "Instant margin calculator & carrier comparison",
+            "Client-ready shareable quote link"
+          ],
+          "sprint": "Day 1 Scope · Days 2–5 Parser & Quote UI · Day 7 Live Handover"
+        }
+      ]
+    },
+    "async_pitch_confirmation": {
+      "heading": "Pitch Ready for Async Review",
+      "terms_summary": "1 Free MVP slot/month · 1 core workflow in 5–7 days · Case study rights upon delivery · Paid fast-track available.",
+      "submit_cta": "Lock Pitch Payload",
+      "confirmation_text": "Pitch brief queued. Our studio reviews submissions asynchronously within 48 hours."
+    }
+  },
+  "prd_voice_audit_passed": true,
+  "audit_checks": {
+    "zero_exclamation_marks": true,
+    "zero_solo_founder_pronouns": true,
+    "zero_fake_testimonials_or_logos": true,
+    "zero_calendar_or_call_links": true,
+    "zero_hype_buzzwords": true
+  }
+}

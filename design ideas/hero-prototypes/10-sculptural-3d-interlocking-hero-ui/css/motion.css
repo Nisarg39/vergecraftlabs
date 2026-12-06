@@ -1,0 +1,102 @@
+@layer motion {
+  .poster-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    grid-template-columns: repeat(5, 1fr);
+    pointer-events: none;
+  }
+
+  html.js-motion-ready .poster-curtain {
+    display: grid;
+  }
+
+  .poster-curtain__panel {
+    display: block;
+    height: 100%;
+    background: #04070e;
+    will-change: transform;
+  }
+
+  .poster-curtain__panel:nth-child(2) {
+    background: #070c18;
+  }
+
+  .poster-curtain__panel:nth-child(3) {
+    background: #0b1326;
+  }
+
+  .poster-curtain__panel:nth-child(4) {
+    background: #101c3a;
+  }
+
+  .poster-curtain__panel:nth-child(5) {
+    background: var(--color-gold);
+  }
+
+  @keyframes vc-gold-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(52, 232, 158, 0.72);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgba(52, 232, 158, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(52, 232, 158, 0);
+    }
+  }
+
+  @keyframes vc-seal-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes vc-cue-breath {
+    0%,
+    100% {
+      transform: scaleY(0.65);
+      opacity: 0.6;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .slot-pill__dot {
+    animation: vc-gold-pulse 2.3s ease-out infinite;
+  }
+
+  .rotating-seal img {
+    animation: vc-seal-spin 26s linear infinite;
+  }
+
+  .foot-cue__line {
+    animation: vc-cue-breath 2.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster-curtain {
+      display: none !important;
+    }
+
+    .slot-pill__dot,
+    .rotating-seal img,
+    .foot-cue__line {
+      animation: none !important;
+    }
+
+    .pill-cta,
+    .pill-cta__arrow,
+    .hero-deck__img,
+    .artifact img,
+    .studio-cursor {
+      transition: none !important;
+    }
+  }
+}
