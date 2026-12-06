@@ -196,53 +196,100 @@ export function createQuantumTextures(THREE) {
     ctx.strokeRect(28, 96, s - 56, s - 192);
     ctx.restore();
 
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.22)";
+    // Subtle vertical code-indent guides
+    ctx.strokeStyle = "rgba(96, 239, 255, 0.14)";
     ctx.lineWidth = 1.5;
-    for (let x = 80; x < s - 80; x += 72) {
-      ctx.beginPath(); ctx.moveTo(x, 110); ctx.lineTo(x, s - 110); ctx.stroke();
+    for (const x of [130, 178, 226, 650]) {
+      ctx.beginPath(); ctx.moveTo(x, 174); ctx.lineTo(x, s - 120); ctx.stroke();
     }
 
-    // Neon mint bar graph with outer bloom + bright core
-    ctx.save();
-    ctx.shadowColor = "#34e89e";
-    ctx.shadowBlur = 24;
+    // Editor top header bar + red/yellow/mint window dots
+    ctx.fillStyle = "rgba(12, 26, 52, 0.65)";
+    ctx.fillRect(30, 98, s - 60, 62);
+    ctx.strokeStyle = "rgba(96, 239, 255, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(30, 160); ctx.lineTo(s - 30, 160); ctx.stroke();
+
+    const dots = [{ x: 64, col: "#ff4d5a" }, { x: 92, col: "#facc15" }, { x: 120, col: "#34e89e" }];
+    for (const d of dots) {
+      ctx.save();
+      ctx.shadowColor = d.col;
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = d.col;
+      ctx.beginPath();
+      ctx.arc(d.x, 129, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.font = "600 22px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("mvp-core.ts", 156, 137);
+    ctx.fillStyle = "rgba(244, 247, 252, 0.55)";
+    ctx.fillText("ship.config.ts", 350, 137);
     ctx.fillStyle = "#34e89e";
-    for (let i = 0; i < 22; i++) {
-      const h = 36 + Math.abs(Math.sin(i * 0.6)) * 135;
-      ctx.fillRect(72 + i * 24, 440 - h, 12, h);
-    }
-    ctx.shadowBlur = 10;
-    ctx.fillStyle = "#a7f3d0";
-    for (let i = 0; i < 22; i++) {
-      const h = 36 + Math.abs(Math.sin(i * 0.6)) * 135;
-      ctx.fillRect(74 + i * 24, 440 - h + 2, 8, Math.max(4, h - 4));
-    }
-    ctx.restore();
+    ctx.fillText("● LIVE BUILD", 790, 137);
 
-    // Neon mint & cyan circular telemetry gauges
+    // Syntax-highlighted code lines with neon glow
+    const codeLines = [
+      [{ t: "import", c: "#ff4d5a" }, { t: " { ", c: "#f4f7fc" }, { t: "shipMVP", c: "#34e89e" }, { t: " } ", c: "#f4f7fc" }, { t: "from", c: "#ff4d5a" }, { t: " '@vergecraft/core';", c: "#facc15" }],
+      [],
+      [{ t: "export async function", c: "#38bdf8" }, { t: " buildProduct", c: "#34e89e" }, { t: "(idea: RawIdea) {", c: "#f4f7fc" }],
+      [{ t: "  const", c: "#38bdf8" }, { t: " spec", c: "#f4f7fc" }, { t: " = await", c: "#ff4d5a" }, { t: " synthesize", c: "#34e89e" }, { t: "(idea.workflow);", c: "#f4f7fc" }],
+      [{ t: "  const", c: "#38bdf8" }, { t: " ui", c: "#f4f7fc" }, { t: "   = ", c: "#f4f7fc" }, { t: "compile3D", c: "#34e89e" }, { t: "(spec, { ", c: "#f4f7fc" }, { t: "days: 5", c: "#facc15" }, { t: " });", c: "#f4f7fc" }],
+      [{ t: "  return", c: "#ff4d5a" }, { t: " shipMVP", c: "#34e89e" }, { t: "(ui, { ", c: "#f4f7fc" }, { t: "target: 'v0.1'", c: "#facc15" }, { t: " });", c: "#f4f7fc" }],
+      [{ t: "}", c: "#f4f7fc" }],
+    ];
+
+    ctx.font = "500 22px 'JetBrains Mono', monospace";
+    codeLines.forEach((tokens, row) => {
+      const y = 216 + row * 54;
+      ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+      ctx.fillText(String(row + 1).padStart(2, "0"), 56, y);
+
+      let x = 110;
+      for (const tok of tokens) {
+        ctx.save();
+        ctx.shadowColor = tok.c;
+        ctx.shadowBlur = tok.c === "#f4f7fc" ? 6 : 16;
+        ctx.fillStyle = tok.c;
+        ctx.fillText(tok.t, x, y);
+        ctx.restore();
+        x += ctx.measureText(tok.t).width;
+      }
+    });
+
+    // Glowing code cursor block on line 05
     ctx.save();
     ctx.shadowColor = "#34e89e";
-    ctx.shadowBlur = 22;
-    ctx.strokeStyle = "#52f7b6";
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(790, 340, 124, 0, Math.PI * 1.55);
-    ctx.stroke();
-
-    ctx.shadowColor = "#38bdf8";
-    ctx.shadowBlur = 20;
-    ctx.strokeStyle = "#7dd3fc";
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(790, 340, 84, 0.4, Math.PI * 1.9);
-    ctx.stroke();
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = "#34e89e";
+    ctx.fillRect(584, 412, 13, 26);
     ctx.restore();
 
-    ctx.fillStyle = "rgba(244, 247, 252, 0.95)";
-    ctx.font = "600 28px 'JetBrains Mono', monospace";
-    ctx.fillText("Q-CORE // COHERENCE 99.8%", 72, 162);
-    ctx.fillStyle = "rgba(52, 232, 158, 0.96)";
-    ctx.fillText("VERGECRAFT // V0.1 ENGINE", 72, 560);
+    // Bottom terminal / build output strip
+    ctx.fillStyle = "rgba(6, 14, 30, 0.72)";
+    ctx.fillRect(46, 628, s - 92, 264);
+    ctx.strokeStyle = "rgba(52, 232, 158, 0.48)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(46, 628, s - 92, 264);
+
+    const termLines = [
+      { txt: "$ vergecraft build --workflow=core --target=v0.1", col: "#38bdf8" },
+      { txt: "✓ parsed founder spec  [12ms]", col: "#34e89e" },
+      { txt: "✓ generated 3D runtime + API routes  [148ms]", col: "#34e89e" },
+      { txt: "✓ SHIPPED V0.1 READY -> 5-7 DAYS", col: "#facc15" },
+    ];
+    ctx.font = "600 23px 'JetBrains Mono', monospace";
+    termLines.forEach((line, i) => {
+      const y = 682 + i * 52;
+      ctx.save();
+      ctx.shadowColor = line.col;
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = line.col;
+      ctx.fillText(line.txt, 74, y);
+      ctx.restore();
+    });
   }, true);
 
   return { torusMap, torusBump, torusRoughness, torusEmissive, ceramicBump, hudTex };

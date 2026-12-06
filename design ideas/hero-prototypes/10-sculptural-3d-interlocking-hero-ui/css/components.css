@@ -168,7 +168,7 @@
     justify-content: center;
     white-space: nowrap;
     margin: 0 auto;
-    padding-bottom: clamp(1rem, 2.6vh, 1.8rem);
+    padding-bottom: clamp(2.8rem, 7.6vh, 5.2rem);
     font-family: var(--font-display);
     font-size: clamp(0.82rem, 1.48vw, 1.38rem);
     font-weight: 700;
