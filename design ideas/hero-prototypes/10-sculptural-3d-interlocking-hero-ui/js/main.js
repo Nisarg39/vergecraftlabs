@@ -12,6 +12,7 @@ async function boot() {
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     heroEnter: 0,
     pointer: { nx: 0, ny: 0 },
+    rigPose: { rotX: 0.56, rotY: 0, bobY: 0, pulse: 0 },
   };
 
   window.addEventListener("pointermove", (e) => {

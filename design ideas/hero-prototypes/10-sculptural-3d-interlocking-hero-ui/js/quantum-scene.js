@@ -83,7 +83,7 @@ export async function initQuantumScene({ canvas, state, onHoverLabel, signal }) 
   const mouseWorld = new THREE.Vector3(99, 99, 0);
   const ndc = new THREE.Vector2();
   const sm = { x: 0, y: 0 };
-  const drag = { active: false, lastX: 0, lastY: 0, targetX: 0.34, targetY: 0, curX: 0.34, curY: 0 };
+  const drag = { active: false, lastX: 0, lastY: 0, targetX: 0.56, targetY: 0, curX: 0.56, curY: 0 };
   let lastNow = performance.now();
   let elapsed = 0;
   let rafId = 0;
@@ -130,18 +130,31 @@ export async function initQuantumScene({ canvas, state, onHoverLabel, signal }) 
     camera.position.y = 0.45 - sm.y * 0.18;
     camera.lookAt(0, mobile ? -0.1 : -0.05, 0);
 
-    const baseScale = (mobile ? 0.62 : 0.78) * Math.max(0.001, enter);
+    const baseScale = (mobile ? 0.50 : 0.62) * Math.max(0.001, enter);
     rig.scale.setScalar(baseScale);
+    const pulse = Math.sin(t * 1.1);
+    const bobY = pulse * 0.05;
     // Position remains locked at center (x: 0, z: 0); drag only rotates around center
-    rig.position.set(0, (mobile ? -0.35 : -0.42) + Math.sin(t * 1.1) * 0.06, 0);
+    rig.position.set(0, (mobile ? -0.10 : -0.14) + bobY, 0);
     const rotX = Math.max(0.12, Math.min(0.95, drag.curX + sm.y * 0.08));
-    rig.rotation.set(rotX, drag.curY + sm.x * 0.18, 0);
+    const rotY = drag.curY + sm.x * 0.18;
+    rig.rotation.set(rotX, rotY, 0);
 
-    // Subtle intentional internal rotations
+    if (state.rigPose) {
+      state.rigPose.rotX = rotX;
+      state.rigPose.rotY = rotY;
+      state.rigPose.bobY = bobY;
+      state.rigPose.pulse = pulse;
+    }
+
+    // Subtle intentional internal rotations & hologram scanlines
     qModel.torusGroup.rotation.y = t * 0.14;
     qModel.sphereGroup.position.y = 0.62 + Math.sin(t * 1.6) * 0.05;
     qModel.sphereGroup.rotation.y = -t * 0.28;
     qModel.innerSphereCore.rotation.x = t * 0.45;
+    qModel.holoRingA.rotation.z = t * 0.35;
+    qModel.holoRingB.rotation.z = -t * 0.28;
+    qModel.hologramUniforms.uTime.value = t;
     qModel.hudGroup.rotation.y = Math.sin(t * 0.45) * 0.16;
 
     ndc.set(state.pointer.nx, -state.pointer.ny);

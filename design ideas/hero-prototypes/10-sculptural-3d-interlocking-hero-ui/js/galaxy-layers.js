@@ -1,24 +1,6 @@
 import { GALAXY_VERT, GALAXY_FRAG, STARFIELD_VERT, STARFIELD_FRAG } from "./galaxy-shaders.js";
 
-export function createNebulaTexture(THREE) {
-  const size = 256;
-  const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  g.addColorStop(0.0, "rgba(244, 247, 252, 0.95)");
-  g.addColorStop(0.24, "rgba(52, 232, 158, 0.55)");
-  g.addColorStop(0.56, "rgba(56, 189, 248, 0.22)");
-  g.addColorStop(1.0, "rgba(7, 12, 24, 0.0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, size, size);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-export function createSpiralGalaxy(THREE, nebulaTex) {
+export function createSpiralGalaxy(THREE) {
   const count = 5200;
   const arms = 3;
   const maxRadius = 13.5;
@@ -61,7 +43,7 @@ export function createSpiralGalaxy(THREE, nebulaTex) {
     colors[i3 + 1] = tmpColor.g;
     colors[i3 + 2] = tmpColor.b;
 
-    sizes[i] = (0.7 + Math.random() * 2.1) * (1.15 - t * 0.45);
+    sizes[i] = (1.1 + Math.random() * 2.1) * (1.2 - t * 0.45);
     phases[i] = Math.random();
   }
 
@@ -81,6 +63,7 @@ export function createSpiralGalaxy(THREE, nebulaTex) {
       uTime: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
       uHover: { value: 0 },
+      uPulse: { value: 0 },
       uMouseLocal: { value: new THREE.Vector3(99, 0, 99) },
     },
   });
@@ -89,36 +72,11 @@ export function createSpiralGalaxy(THREE, nebulaTex) {
   const group = new THREE.Group();
   group.add(points);
 
-  const nebulaSprites = [];
-  for (let i = 0; i < 14; i++) {
-    const isCore = i < 3;
-    const mat = new THREE.SpriteMaterial({
-      map: nebulaTex,
-      color: isCore ? 0x7dd3fc : i % 2 === 0 ? 0x34e89e : 0x38bdf8,
-      transparent: true,
-      opacity: isCore ? 0.14 : 0.075,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const sprite = new THREE.Sprite(mat);
-    if (isCore) {
-      sprite.position.set((Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 1.2);
-      sprite.scale.setScalar(5.8 + Math.random() * 2.4);
-    } else {
-      const r = 2.4 + Math.random() * 6.5;
-      const a = ((i % arms) / arms) * Math.PI * 2 + r * 0.56;
-      sprite.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 0.4, Math.sin(a) * r);
-      sprite.scale.setScalar(3.4 + Math.random() * 3.0);
-    }
-    group.add(sprite);
-    nebulaSprites.push(sprite);
-  }
-
-  return { group, points, geometry, material, nebulaSprites };
+  return { group, points, geometry, material };
 }
 
 export function createStarfield(THREE) {
-  const count = 1800;
+  const count = 2600;
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
@@ -135,8 +93,11 @@ export function createStarfield(THREE) {
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
     const depth = Math.random();
+    const isLowerFill = i >= 1800;
     positions[i3] = (Math.random() - 0.5) * 48;
-    positions[i3 + 1] = (Math.random() - 0.5) * 30;
+    positions[i3 + 1] = isLowerFill
+      ? -16 + Math.random() * 16
+      : (Math.random() - 0.5) * 30;
     positions[i3 + 2] = -28 + depth * 22;
 
     const c = palette[Math.floor(Math.random() * palette.length)];
@@ -144,7 +105,7 @@ export function createStarfield(THREE) {
     colors[i3 + 1] = c.g;
     colors[i3 + 2] = c.b;
 
-    sizes[i] = 0.65 + depth * 1.45;
+    sizes[i] = 1.05 + depth * 1.65;
     phases[i] = Math.random();
     depths[i] = depth;
   }
@@ -166,6 +127,7 @@ export function createStarfield(THREE) {
       uTime: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
       uHover: { value: 0 },
+      uPulse: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
     },
   });

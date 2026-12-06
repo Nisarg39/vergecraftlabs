@@ -5,6 +5,8 @@
  * - Levitating geodesic-perforated sphere revealing an inner wireframe lattice & glowing core
  * - Curved translucent holographic HUD visor screens
  */
+import { createHologramCore } from "./quantum-hologram.js";
+
 function createHelicalRib(THREE, R, rTube, turns, tubeRadius, mat) {
   const pts = [];
   const steps = 160;
@@ -24,25 +26,26 @@ export function createQuantumComputer3D(THREE, tex) {
   const root = new THREE.Group();
 
   const ceramicShell = new THREE.MeshPhysicalMaterial({
-    color: 0xe3e8ef,
-    bumpMap: tex.ceramicBump,
-    bumpScale: 0.005,
-    metalness: 0.16,
-    roughness: 0.2,
-    clearcoat: 0.94,
-    clearcoatRoughness: 0.08,
-    alphaMap: tex.torusAlpha,
-    alphaTest: 0.45,
-    side: THREE.DoubleSide,
+    map: tex.torusMap,
+    bumpMap: tex.torusBump,
+    bumpScale: 0.018,
+    roughnessMap: tex.torusRoughness,
+    emissiveMap: tex.torusEmissive,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.65,
+    metalness: 0.42,
+    roughness: 0.28,
+    clearcoat: 0.88,
+    clearcoatRoughness: 0.12,
   });
 
   const ceramicSolid = new THREE.MeshPhysicalMaterial({
-    color: 0xd8dfe8,
+    color: 0xd0d9e4,
     bumpMap: tex.ceramicBump,
-    bumpScale: 0.004,
-    metalness: 0.22,
-    roughness: 0.22,
-    clearcoat: 0.9,
+    bumpScale: 0.006,
+    metalness: 0.34,
+    roughness: 0.24,
+    clearcoat: 0.88,
   });
 
   const darkTitanium = new THREE.MeshStandardMaterial({
@@ -58,19 +61,6 @@ export function createQuantumComputer3D(THREE, tex) {
     clearcoat: 1.0,
   });
 
-  const sphereShellMat = new THREE.MeshPhysicalMaterial({
-    color: 0xbac6d6,
-    bumpMap: tex.ceramicBump,
-    bumpScale: 0.006,
-    metalness: 0.36,
-    roughness: 0.28,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.14,
-    alphaMap: tex.sphereAlpha,
-    alphaTest: 0.45,
-    side: THREE.DoubleSide,
-  });
-
   const quantumCoreMat = new THREE.MeshStandardMaterial({
     color: 0x9efce0,
     emissive: 0x34e89e,
@@ -78,26 +68,11 @@ export function createQuantumComputer3D(THREE, tex) {
     roughness: 0.12,
   });
 
-  const innerGlowMat = new THREE.MeshBasicMaterial({
-    color: 0x34e89e,
-    transparent: true,
-    opacity: 0.52,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-
-  const latticeMat = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
-    metalness: 0.85,
-    roughness: 0.2,
-    wireframe: true,
-  });
-
   const hudMat = new THREE.MeshBasicMaterial({
     map: tex.hudTex,
     transparent: true,
-    opacity: 0.82,
-    blending: THREE.AdditiveBlending,
+    opacity: 0.86,
+    blending: THREE.NormalBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
@@ -130,16 +105,9 @@ export function createQuantumComputer3D(THREE, tex) {
   torusGroup.add(outerTorus, innerTorus, helixA, helixB, lowerSkirt, innerBezel, wellDisc, energyRing);
   root.add(torusGroup);
 
-  // 2. Levitating Geodesic-Perforated Sphere + Glowing Quantum Core
-  const sphereGroup = new THREE.Group();
-  sphereGroup.position.y = 0.62;
-  const outerSphere = new THREE.Mesh(new THREE.SphereGeometry(0.72, 56, 42), sphereShellMat);
-  const innerGlowShell = new THREE.Mesh(new THREE.SphereGeometry(0.65, 32, 24), innerGlowMat);
-  const innerLattice = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), latticeMat);
-  const innerSphereCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.56, 2), quantumCoreMat);
-  const coreLight = new THREE.PointLight(0x34e89e, 5.2, 7.5, 1.4);
-  sphereGroup.add(outerSphere, innerGlowShell, innerLattice, innerSphereCore, coreLight);
-  root.add(sphereGroup);
+  // 2. Volumetric Projected Quantum Hologram Core
+  const holo = createHologramCore(THREE);
+  root.add(holo.holoBeam, holo.sphereGroup);
 
   // 3. Curved Translucent Holographic HUD Visor Screens
   const hudGroup = new THREE.Group();
@@ -165,10 +133,20 @@ export function createQuantumComputer3D(THREE, tex) {
   root.add(hudGroup);
 
   // Enable realistic shadows on solid/perforated hardware meshes
-  for (const obj of [outerTorus, innerTorus, helixA, helixB, lowerSkirt, innerBezel, wellDisc, outerSphere]) {
+  for (const obj of [outerTorus, innerTorus, helixA, helixB, lowerSkirt, innerBezel, wellDisc]) {
     obj.castShadow = true;
     obj.receiveShadow = true;
   }
 
-  return { root, torusGroup, sphereGroup, innerSphereCore, innerLattice, hudGroup };
+  return {
+    root,
+    torusGroup,
+    sphereGroup: holo.sphereGroup,
+    innerSphereCore: holo.innerSphereCore,
+    innerLattice: holo.innerLattice,
+    holoRingA: holo.holoRingA,
+    holoRingB: holo.holoRingB,
+    hologramUniforms: holo.hologramUniforms,
+    hudGroup,
+  };
 }

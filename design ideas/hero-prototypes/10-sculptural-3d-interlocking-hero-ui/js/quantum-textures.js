@@ -18,37 +18,150 @@ function makeCanvas(THREE, size, draw, isSRGB = false) {
 }
 
 export function createQuantumTextures(THREE) {
-  // 1. Multi-scale organic cellular perforation mask for the outer torus
-  const torusAlpha = makeCanvas(THREE, 1024, (ctx, s) => {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, s, s);
-    const cols = 22;
-    const rows = 9;
-    const dx = s / cols;
-    const dy = s / rows;
-    ctx.fillStyle = "#000000";
+  // 1. Precision-machined aerospace ceramic/titanium PBR maps for the outer torus
+  const setRepeat = (tex, rx = 4, ry = 1) => {
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(rx, ry);
+    return tex;
+  };
 
-    for (let r = 0; r < rows; r++) {
-      const vNorm = r / (rows - 1);
-      const band = Math.sin(vNorm * Math.PI);
-      if (band < 0.22) continue;
-      for (let c = 0; c < cols; c++) {
-        const jitterX = Math.sin(c * 2.1 + r * 3.7) * dx * 0.12;
-        const jitterY = Math.cos(c * 1.7 - r * 2.3) * dy * 0.1;
-        const sizeMod = 0.72 + 0.45 * Math.abs(Math.sin(c * 1.3 + r * 2.1));
-        const rx = dx * 0.36 * band * sizeMod;
-        const ry = dy * 0.38 * band * sizeMod;
-        const x = (c + (r % 2) * 0.5) * dx + jitterX;
-        const y = (r + 0.5) * dy + jitterY;
+  const torusMap = setRepeat(makeCanvas(THREE, 1024, (ctx, s) => {
+    // Brushed pearl-titanium base
+    const base = ctx.createLinearGradient(0, 0, 0, s);
+    base.addColorStop(0, "#cfd8e4");
+    base.addColorStop(0.5, "#e2e8f0");
+    base.addColorStop(1, "#c5d0de");
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, s, s);
+
+    // Subtle circumferential brushed metal grain
+    for (let i = 0; i < 1600; i++) {
+      const y = (i * 19.3) % s;
+      const x = (i * 137) % s;
+      const w = 36 + (i % 90);
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.045)";
+      ctx.fillRect(x, y, w, 1.5);
+    }
+
+    // Precision panel seams (circumferential & radial)
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 4;
+    for (const y of [s * 0.22, s * 0.5, s * 0.78]) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
+    }
+    for (const x of [s * 0.25, s * 0.5, s * 0.75]) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, s); ctx.stroke();
+    }
+
+    // Specular bevel highlights next to seams
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.lineWidth = 2;
+    for (const y of [s * 0.22 + 3, s * 0.5 + 3, s * 0.78 + 3]) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
+    }
+
+    // Recessed cryo-cooling louver vents (clean machined slots, no jagged holes)
+    const slotCols = 8;
+    for (let c = 0; c < slotCols; c++) {
+      const sx = (c + 0.5) * (s / slotCols) - 24;
+      for (const sy of [s * 0.31, s * 0.62]) {
+        ctx.fillStyle = "#111a2e";
         ctx.beginPath();
-        ctx.ellipse(x % s, y, rx, ry, (c + r) * 0.3, 0, Math.PI * 2);
+        ctx.roundRect(sx, sy, 48, 22, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    // Micro-fastener rivets along panel corners
+    ctx.fillStyle = "#475569";
+    for (const x of [s * 0.25, s * 0.5, s * 0.75]) {
+      for (const y of [s * 0.22, s * 0.5, s * 0.78]) {
+        for (const ox of [-14, 14]) {
+          for (const oy of [-14, 14]) {
+            ctx.beginPath();
+            ctx.arc((x + ox + s) % s, y + oy, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+  }, true));
+
+  const torusBump = setRepeat(makeCanvas(THREE, 1024, (ctx, s) => {
+    ctx.fillStyle = "#888888";
+    ctx.fillRect(0, 0, s, s);
+
+    for (let i = 0; i < 1600; i++) {
+      const y = (i * 19.3) % s;
+      const x = (i * 137) % s;
+      const w = 36 + (i % 90);
+      ctx.fillStyle = i % 2 === 0 ? "#969696" : "#7a7a7a";
+      ctx.fillRect(x, y, w, 1.5);
+    }
+
+    // Deeply grooved seams
+    ctx.strokeStyle = "#202020";
+    ctx.lineWidth = 5;
+    for (const y of [s * 0.22, s * 0.5, s * 0.78]) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
+    }
+    for (const x of [s * 0.25, s * 0.5, s * 0.75]) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, s); ctx.stroke();
+    }
+
+    // Recessed louver slots
+    const slotCols = 8;
+    for (let c = 0; c < slotCols; c++) {
+      const sx = (c + 0.5) * (s / slotCols) - 24;
+      for (const sy of [s * 0.31, s * 0.62]) {
+        ctx.fillStyle = "#181818";
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, 48, 22, 6);
         ctx.fill();
       }
     }
-  });
-  torusAlpha.wrapS = THREE.RepeatWrapping;
-  torusAlpha.wrapT = THREE.RepeatWrapping;
-  torusAlpha.repeat.set(3, 1);
+  }, false));
+
+  const torusRoughness = setRepeat(makeCanvas(THREE, 1024, (ctx, s) => {
+    ctx.fillStyle = "#343434"; // ~0.20 satin ceramic polish
+    ctx.fillRect(0, 0, s, s);
+
+    ctx.strokeStyle = "#787878"; // ~0.47 brushed seam
+    ctx.lineWidth = 6;
+    for (const y of [s * 0.22, s * 0.5, s * 0.78]) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
+    }
+
+    const slotCols = 8;
+    for (let c = 0; c < slotCols; c++) {
+      const sx = (c + 0.5) * (s / slotCols) - 24;
+      for (const sy of [s * 0.31, s * 0.62]) {
+        ctx.fillStyle = "#c8c8c8"; // matte dark vent interior
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, 48, 22, 6);
+        ctx.fill();
+      }
+    }
+  }, false));
+
+  const torusEmissive = setRepeat(makeCanvas(THREE, 1024, (ctx, s) => {
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, s, s);
+
+    // Hairline neon mint & cyan power traces inside recessed channels
+    ctx.strokeStyle = "#34e89e";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(0, s * 0.5); ctx.lineTo(s, s * 0.5); ctx.stroke();
+
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(0, s * 0.22); ctx.lineTo(s, s * 0.22); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, s * 0.78); ctx.lineTo(s, s * 0.78); ctx.stroke();
+  }, true));
 
   // Subtle satin ceramic micro-grain bump map
   const ceramicBump = makeCanvas(THREE, 512, (ctx, s) => {
@@ -63,75 +176,67 @@ export function createQuantumTextures(THREE) {
     }
   }, false);
 
-  // 2. Bold geodesic triangular cutouts for the central sphere
-  const sphereAlpha = makeCanvas(THREE, 1024, (ctx, s) => {
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, s, s);
-    const cols = 12;
-    const rows = 7;
-    const dx = s / cols;
-    const dy = s / rows;
-    ctx.fillStyle = "#000000";
-
-    for (let r = 1; r < rows - 1; r++) {
-      const band = Math.sin((r / (rows - 1)) * Math.PI);
-      const rad = dx * 0.48 * band;
-      for (let c = 0; c < cols; c++) {
-        const x = (c + (r % 2) * 0.5) * dx;
-        const y = (r + 0.5) * dy;
-        ctx.beginPath();
-        for (let k = 0; k < 3; k++) {
-          const a = (k / 3) * Math.PI * 2 + (r % 2 ? 0 : Math.PI);
-          const px = x + Math.cos(a) * rad;
-          const py = y + Math.sin(a) * rad;
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.fill();
-      }
-    }
-  });
-  sphereAlpha.wrapS = THREE.RepeatWrapping;
-
-  // 3. Crisp high-contrast holographic HUD visor texture
+  // 2. Crisp high-contrast smoked cryo-glass HUD visor texture with neon-glowing graphs
   const hudTex = makeCanvas(THREE, 1024, (ctx, s) => {
     ctx.clearRect(0, 0, s, s);
 
+    // Balanced smoked cryo-glass backing: translucent enough to feel holographic, tinted enough for neon contrast
     const grad = ctx.createLinearGradient(0, 80, 0, s - 80);
-    grad.addColorStop(0, "rgba(52, 232, 158, 0.14)");
-    grad.addColorStop(0.5, "rgba(56, 189, 248, 0.06)");
-    grad.addColorStop(1, "rgba(52, 232, 158, 0.12)");
+    grad.addColorStop(0, "rgba(8, 22, 46, 0.34)");
+    grad.addColorStop(0.5, "rgba(6, 14, 32, 0.26)");
+    grad.addColorStop(1, "rgba(8, 26, 48, 0.34)");
     ctx.fillStyle = grad;
     ctx.fillRect(28, 96, s - 56, s - 192);
 
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.85)";
-    ctx.lineWidth = 3;
+    ctx.save();
+    ctx.shadowColor = "#38bdf8";
+    ctx.shadowBlur = 18;
+    ctx.strokeStyle = "rgba(96, 239, 255, 0.95)";
+    ctx.lineWidth = 3.5;
     ctx.strokeRect(28, 96, s - 56, s - 192);
+    ctx.restore();
 
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.18)";
+    ctx.strokeStyle = "rgba(96, 239, 255, 0.22)";
     ctx.lineWidth = 1.5;
     for (let x = 80; x < s - 80; x += 72) {
       ctx.beginPath(); ctx.moveTo(x, 110); ctx.lineTo(x, s - 110); ctx.stroke();
     }
 
-    ctx.fillStyle = "rgba(52, 232, 158, 0.92)";
+    // Neon mint bar graph with outer bloom + bright core
+    ctx.save();
+    ctx.shadowColor = "#34e89e";
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = "#34e89e";
     for (let i = 0; i < 22; i++) {
       const h = 36 + Math.abs(Math.sin(i * 0.6)) * 135;
       ctx.fillRect(72 + i * 24, 440 - h, 12, h);
     }
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = "#a7f3d0";
+    for (let i = 0; i < 22; i++) {
+      const h = 36 + Math.abs(Math.sin(i * 0.6)) * 135;
+      ctx.fillRect(74 + i * 24, 440 - h + 2, 8, Math.max(4, h - 4));
+    }
+    ctx.restore();
 
-    ctx.strokeStyle = "rgba(52, 232, 158, 0.95)";
-    ctx.lineWidth = 4;
+    // Neon mint & cyan circular telemetry gauges
+    ctx.save();
+    ctx.shadowColor = "#34e89e";
+    ctx.shadowBlur = 22;
+    ctx.strokeStyle = "#52f7b6";
+    ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.arc(790, 340, 124, 0, Math.PI * 1.55);
     ctx.stroke();
 
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.85)";
-    ctx.lineWidth = 2.5;
+    ctx.shadowColor = "#38bdf8";
+    ctx.shadowBlur = 20;
+    ctx.strokeStyle = "#7dd3fc";
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.arc(790, 340, 84, 0.4, Math.PI * 1.9);
     ctx.stroke();
+    ctx.restore();
 
     ctx.fillStyle = "rgba(244, 247, 252, 0.95)";
     ctx.font = "600 28px 'JetBrains Mono', monospace";
@@ -140,5 +245,5 @@ export function createQuantumTextures(THREE) {
     ctx.fillText("VERGECRAFT // V0.1 ENGINE", 72, 560);
   }, true);
 
-  return { torusAlpha, ceramicBump, sphereAlpha, hudTex };
+  return { torusMap, torusBump, torusRoughness, torusEmissive, ceramicBump, hudTex };
 }

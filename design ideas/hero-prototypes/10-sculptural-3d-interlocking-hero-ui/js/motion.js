@@ -5,6 +5,16 @@ export async function initMotion({ state, signal }) {
   const curtain = document.querySelector("[data-poster-curtain]");
   const motif = document.querySelector("[data-motif]");
   const chars = [...document.querySelectorAll(".wm-char")];
+  const subItems = [...document.querySelectorAll("[data-sub-arc] > span")];
+  const subChars = subItems.filter((el) => el.classList.contains("sub-char"));
+
+  // Position subtitle spans along a smooth downward arc opposite to VERGECRAFT
+  const subLast = Math.max(1, subItems.length - 1);
+  subItems.forEach((el, idx) => {
+    const u = (idx / subLast) * 2 - 1;
+    el.style.setProperty("--shift", `${((1 - u * u) * 1.15).toFixed(3)}em`);
+    el.style.setProperty("--tilt", `${(-u * 10.5).toFixed(2)}deg`);
+  });
 
   const clearCurtain = () => {
     if (curtain) curtain.style.display = "none";
@@ -56,13 +66,6 @@ export async function initMotion({ state, signal }) {
       duration: 0.9,
       ease: "power3.out",
     }, 0.26)
-    .from("[data-labs-crest]", {
-      y: -22,
-      opacity: 0,
-      duration: 0.56,
-      ease: "power4.out",
-      clearProps: "transform,opacity",
-    }, 0.42)
     .from("[data-rotating-seal]", {
       scale: 0.72,
       opacity: 0,
@@ -85,30 +88,59 @@ export async function initMotion({ state, signal }) {
       clearProps: "transform,opacity",
     }, 0.54);
 
-  // Stateful per-letter hover: crisp futuristic elevation & electric mint glow
-  for (const ch of chars) {
-    ch.addEventListener("pointerenter", () => {
-      gsap.to(ch, {
-        y: -14,
-        color: "#34e89e",
-        textShadow: "0 18px 36px rgba(52, 232, 158, 0.34)",
-        duration: 0.24,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    }, { signal });
+  // macOS Dock-style smooth proximity magnification on both main wordmark & subtitle letters
+  const dockChars = [
+    ...chars.map((ch) => ({ el: ch, cur: 1, target: 1, radius: 220, maxBoost: 0.18 })),
+    ...subChars.map((ch) => ({ el: ch, cur: 1, target: 1, radius: 160, maxBoost: 0.24 })),
+  ];
 
-    ch.addEventListener("pointerleave", () => {
-      gsap.to(ch, {
-        y: 0,
-        color: "#f4f7fc",
-        textShadow: "0 18px 46px rgba(4, 7, 14, 0.68)",
-        duration: 0.36,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    }, { signal });
-  }
+  let dockRaf = 0;
+  let lastPx = -9999;
+  let lastPy = -9999;
+  let pointerInside = false;
+
+  const tickDock = () => {
+    dockRaf = 0;
+    let moving = false;
+
+    for (const m of dockChars) {
+      if (pointerInside) {
+        const rect = m.el.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const d = Math.hypot(lastPx - cx, lastPy - cy);
+        const t = Math.max(0, 1 - d / m.radius);
+        const smooth = t * t * (3 - 2 * t);
+        m.target = 1 + smooth * m.maxBoost;
+      } else {
+        m.target = 1;
+      }
+
+      const diff = m.target - m.cur;
+      if (Math.abs(diff) > 0.0005) {
+        m.cur += diff * 0.18;
+        m.el.style.setProperty("--dock-scale", m.cur.toFixed(4));
+        moving = true;
+      } else if (m.cur !== m.target) {
+        m.cur = m.target;
+        m.el.style.setProperty("--dock-scale", m.cur.toFixed(4));
+      }
+    }
+
+    if (moving) dockRaf = requestAnimationFrame(tickDock);
+  };
+
+  window.addEventListener("pointermove", (e) => {
+    lastPx = e.clientX;
+    lastPy = e.clientY;
+    pointerInside = true;
+    if (!dockRaf) dockRaf = requestAnimationFrame(tickDock);
+  }, { passive: true, signal });
+
+  document.addEventListener("pointerleave", () => {
+    pointerInside = false;
+    if (!dockRaf) dockRaf = requestAnimationFrame(tickDock);
+  }, { passive: true, signal });
 
   if (motif) {
     const qx = gsap.quickTo(motif, "x", { duration: 0.9, ease: "power3.out" });

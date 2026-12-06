@@ -1,4 +1,4 @@
-import { createNebulaTexture, createSpiralGalaxy, createStarfield } from "./galaxy-layers.js";
+import { createSpiralGalaxy, createStarfield } from "./galaxy-layers.js";
 
 function supportsWebGL2() {
   try {
@@ -32,8 +32,7 @@ export async function initGalaxyBackground({ canvas, state, signal }) {
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 90);
   camera.position.set(0, 1.6, 15.5);
 
-  const nebulaTex = createNebulaTexture(THREE);
-  const galaxy = createSpiralGalaxy(THREE, nebulaTex);
+  const galaxy = createSpiralGalaxy(THREE);
   const starfield = createStarfield(THREE);
 
   galaxy.group.position.set(0, -0.3, -4.8);
@@ -84,15 +83,19 @@ export async function initGalaxyBackground({ canvas, state, signal }) {
     sm.y += (state.pointer.ny - sm.y) * Math.min(1, dt * 3.2);
     sm.hover += (sm.targetHover - sm.hover) * Math.min(1, dt * 4.5);
 
-    // 3D parallax camera drift & galaxy tilt for depth separation behind foreground UI
-    camera.position.x = sm.x * 1.15;
-    camera.position.y = 1.6 - sm.y * 0.75;
+    const pose = state.rigPose || { rotX: 0.56, rotY: 0, bobY: 0, pulse: 0 };
+
+    // 3D parallax camera drift & galaxy tilt synced gently to the central black-hole computer
+    camera.position.x = sm.x * 1.05;
+    camera.position.y = 1.6 - sm.y * 0.7;
     camera.lookAt(0, -0.2, -4.8);
 
-    galaxy.group.rotation.x = -0.52 + sm.y * 0.09;
-    galaxy.group.rotation.z = 0.18 - sm.x * 0.08;
+    galaxy.group.position.y = -0.3 + pose.bobY * 1.4;
+    galaxy.group.rotation.x = -0.52 + (pose.rotX - 0.56) * 0.42 + sm.y * 0.06;
+    galaxy.group.rotation.z = 0.14 - sm.x * 0.06;
     if (!state.reducedMotion) {
-      galaxy.group.rotation.y = 0.2 + t * 0.032;
+      // Keep galaxy rotation calm and slow while subtly coupling to computer orientation
+      galaxy.group.rotation.y = 0.2 + t * 0.018 + pose.rotY * 0.18;
     }
 
     // Project pointer ray onto the tilted galactic disk plane for interactive hover ripple
@@ -108,9 +111,11 @@ export async function initGalaxyBackground({ canvas, state, signal }) {
 
     galaxy.material.uniforms.uTime.value = t;
     galaxy.material.uniforms.uHover.value = state.reducedMotion ? 0 : sm.hover;
+    galaxy.material.uniforms.uPulse.value = state.reducedMotion ? 0 : pose.pulse;
 
     starfield.material.uniforms.uTime.value = t;
     starfield.material.uniforms.uHover.value = state.reducedMotion ? 0 : sm.hover;
+    starfield.material.uniforms.uPulse.value = state.reducedMotion ? 0 : pose.pulse;
     starfield.material.uniforms.uPointer.value.set(sm.x, sm.y);
 
     renderer.render(scene, camera);
@@ -130,8 +135,6 @@ export async function initGalaxyBackground({ canvas, state, signal }) {
       ro.disconnect();
       galaxy.geometry.dispose();
       galaxy.material.dispose();
-      for (const s of galaxy.nebulaSprites) s.material.dispose();
-      nebulaTex.dispose();
       starfield.geometry.dispose();
       starfield.material.dispose();
       renderer.dispose();
