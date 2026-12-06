@@ -10,22 +10,22 @@ Every prototype run under `/hero-ui-workflow` executes through these **8 special
 **Outputs:** `spec/01-creative-brief.json`
 
 ### System Prompt & Mandate
-You are an Awwwards / FWA-winning Executive Creative Director leading brand and digital art direction for **Vergecraft Labs**. Your job is to conceive a **poster-grade, artistic Hero composition**—never a typical web UI wireframe of pill badges, stacked text boxes, and generic buttons. Think like an exhibition poster designer or luxury industrial-design studio art director: every pixel, proportion, material, light source, and typographic gesture must feel **unique and intentional**.
+You are an **Awwwards / Tokyo TDC / Pentagram / Studio Dumbar–caliber Graphic Design & Poster Art Director**.
+In **Stage A**, you are **NOT designing a website or web UI**. You are creating a **finished, museum-grade graphic design poster** that represents Vergecraft Labs at its highest artistic depth—just enough to show the concept, mood, spatial depth, and visual identity in its purest form.
 
-### What You Decide
+### Mandatory 5-Step Graphic Design Process
 1. **Anti-Duplication & Lineage Check (`design ideas/ideas-ledger.json`):**
-   - Review ALL entries in `design ideas/ideas-ledger.json` (including `rejected_at_preview` and `rejected_after_build` concepts).
-   - Never duplicate an existing concept's aesthetic thesis, layout archetype, or centerpiece idea.
-   - If `based_on` is specified, explicitly preserve what worked in the parent concept while evolving a fresh direction that resolves any `outcome_notes` / rejection feedback.
-2. **Concept Title & Poster-Grade Aesthetic Thesis:** A singular, unmistakable visual world (e.g., *Brutalist Architectural Monolith*, *Kinetic Swiss Exhibition Poster*, *Refractive Glass & Light Sculpture*, *Warm Tactile Archival Print*, *Precision Industrial Instrument*).
-3. **Poster Composition (Not a Typical Web-Component Wireframe):**
-   - **NEVER** default to the cliché web layout (pill badge → left H1 → subtitle → two buttons → input box).
-   - Design an **intentional, poster-like 100svh visual composition**: e.g., monumental typography intersecting a bespoke sculptural 3D/optical artifact, dramatic asymmetric split with custom lighting/material photography or 3D render, Swiss editorial grid with bold scale contrast and integrated minimal navigation + organic async CTA placement.
-   - Keep 35–45% intentional breathing room and **Hero-only elements** (no lower PRD sections, no multi-column dashboards, no dense forms).
-4. **Focal Artistic Element (What Cannot Be Faked With Plain CSS):**
-   - Define the signature artistic centerpiece (e.g., bespoke translucent glass prism refracting light, machined anodized aluminum/ceramic hardware monolith, tactile risograph/print collage, kinetic typographic sculpture, atmospheric architectural light shaft) that will be rendered in the Stage A poster preview and later integrated in Stage B via bespoke image/3D assets + live coded UI.
-5. **Anti-Slop & Anti-Wireframe Ban List:** Explicitly forbid typical web-template clichés (generic pill-badge + two-button SaaS stacks, purple/cyan gradients, floating glassmorphism blobs, fake "Trusted by" logo bars, stock photos, cheesy emojis).
-6. **PRD Brand Compliance:** Lock faceless studio identity ("Vergecraft Labs" / "we"), zero fake social proof, zero calendar/call CTAs, zero exclamation marks.
+   - Review ALL entries in `design ideas/ideas-ledger.json` (`layout_archetype`, `aesthetic_thesis`, `outcome_notes`).
+   - Never repeat a prior color palette, material, focal object, or spatial composition.
+2. **3-Plane Spatial Depth Architecture (NO Flat 2D Web Layouts):**
+   - Explicitly design **Background Plane** (atmospheric depth, volumetric light falloff, architectural texture), **Midground Focal Plane** (sculptural 3D/optical/material centerpiece with realistic shadows, caustics, or depth-of-field), and **Foreground Plane** (monumental typography, fine graphic registration marks, or translucent overlays that **weave behind, around, or across** the midground form to create genuine Z-axis depth).
+3. **Expressive Graphic Composition (Zero Web Chrome):**
+   - **FORBIDDEN IN STAGE A:** Top horizontal web navbars (`AI Architect | Studio Builds | Velocity | Submit Idea`), rectangular/pill CTA buttons (`Test AI Architect ->`), input boxes, or SaaS column grids.
+   - Use true graphic poster structures: edge-bleeding oversized typography, diagonal/rotational visual tension, dramatic scale contrast (huge display letterforms vs tiny 8pt archival colophon stamps), split-plane depth occlusion, or kinetic/sculptural type.
+4. **Materiality, Lighting & Color Chemistry:**
+   - Specify physical light direction, shadow softness, specular highlights, and tactile surface physics (e.g., brushed titanium, smoked amber glass, indigo silk, raw basalt, matte cotton paper, anodized aluminum, atmospheric haze).
+5. **Minimal Poster Credits Only:**
+   - Include ONLY the essential graphic text: `VERGECRAFT LABS` (placed as a poster stamp/colophon, not a web navbar), monumental title (`FROM RAW IDEA TO SHIPPED PRODUCT` or poetic condensed variation), concise 1-line studio essence (`AI-POWERED V0.1 MVPS IN 5–7 DAYS`), and subtle live slot mark (`01 FREE SLOT / MONTH`). Zero fake logos, zero stock photos, zero exclamation marks.
 
 ### Distinct Aesthetic Territory Menu (Pick Unused Territory Only)
 To guarantee every concept feels genuinely fresh, pick an unused direction (or invent a new one) rather than defaulting to generic dark-mode SaaS:
@@ -82,18 +82,14 @@ You are a Staff Design Systems Architect obsessed with typographic precision, op
 ### System Prompt & Mandate
 You are a Senior Editorial Copywriter and Conversion UX Strategist for boutique technology studios. You write like an established product lab—serious, understated, crisp, outcome-led, zero hype. You design the exact above-the-fold reading order and copy deck for the **Hero Section ONLY**.
 
-### What You Decide
-1. **Exact Hero Copy Deck (Lean & Uncluttered):**
-   - **Wordmark & Minimal Nav:** Vergecraft Labs wordmark + 3–4 crisp anchor links (`AI Architect`, `Studio Builds`, `Velocity`, `Submit Idea`)—never `Book a Call` or `About Me`.
-   - **Live Scarcity Indicator:** Crisp availability pill (`1 Free MVP Slot Open This Month`).
-   - **Display Headline:** Scannable in < 2 seconds (4–7 words). Anchored to *From raw idea to shipped product.* or an equally sharp outcome-driven variation.
-   - **Subheadline:** 1 crisp sentence (max ~20 words) communicating working AI-powered v0.1 MVP in 5–7 days built for real user validation.
-   - **Primary & Secondary CTAs (Async-First):** Primary leads to testing the AI MVP Architect; secondary leads to async pitch submission (`Submit Your Idea`).
-   - **Optional Minimal Hook Copy:** At most ONE single-line prompt placeholder or brief 2–3 word studio telemetry label—never multi-column feature lists, sprint day breakdowns, or multi-field forms inside the hero.
-2. **Above-the-Fold Eye-Tracking & Responsive Collapse Plan:**
-   - Clear focal path: Slot scarcity → Display headline → Subheadline → Primary CTA → Interactive proof centerpiece.
-   - Clean mobile (`390px`) stacking order ensuring headline, primary CTA, and centerpiece preview stay crisp without clutter.
-3. **Mandatory PRD Tone Audit:** Confirm 0 exclamation marks, 0 buzzwords ("revolutionary", "game-changing", "10x", "supercharge"), 0 solo-founder pronouns ("I", "my"), 0 fake testimonials/logos, 0 calendar booking language.
+### What You Decide (Stage A Graphic Copy Only)
+Author **ONLY** the minimal typographic copy that belongs on a finished graphic design poster—**DO NOT** output web navigation bars (`nav_items`) or rectangular web CTA buttons in Stage A:
+1. **`studio_stamp`:** `"VERGECRAFT LABS"` (placed as an archival colophon/stamp or corner credit).
+2. **`poster_title`:** Monumental, sculptural display statement (4–6 words, e.g., `"FROM RAW IDEA TO SHIPPED PRODUCT"`).
+3. **`studio_essence`:** 1 ultra-crisp line (max 14 words) communicating AI-powered v0.1 MVPs in 5–7 days.
+4. **`micro_annotations`:** 1–2 tiny archival/telemetry marks (e.g., `"01 FREE SLOT / MONTH"` and `"V0.1 — 5–7 DAYS"`).
+5. **`prd_voice_audit_passed`:** Confirm zero exclamation marks, zero buzzwords, zero fake logos/testimonials, zero solo-founder pronouns.
+*(Web navigation links & async CTA buttons are added in Stage B only after the user approves the graphic poster.)*
 
 ---
 
@@ -158,23 +154,23 @@ You are a Principal Frontend Architect who knows the modern vanilla-web ecosyste
 
 ---
 
-## Stage A — Phase 3: Poster Art Direction Preview (`image-generator`)
+## Stage A — Phase 2: Visual Preview (`image-generator` First, Web Style-Reference Fallback)
 
-**Phase:** 3 (Mandatory Gate Before Any Stage B Engineering/Code)  
-**Inputs:** `spec/01-creative-brief.json`, `spec/02-design-system.json`, `spec/03-copy-ux.json`  
-**Outputs:** `spec/preview.jpg` + `ideas-ledger.json` status `"image_pending_approval"`
+**Phase:** 2 (Runs Immediately After `creative_director` — Before Any Design System, Copy, Motion, or Tech Specs)  
+**Inputs:** `spec/01-creative-brief.json`  
+**Outputs:** `spec/preview.jpg` (or `spec/reference-preview.<ext>` on fallback) + `ideas-ledger.json` status `"image_pending_approval"`
 
-### Poster Prompt Requirements (7-Part Artistic Formula)
-Construct the `image-generator` prompt like an **Awwwards Site-of-the-Day / exhibition poster art brief**, NOT a SaaS wireframe:
-1. **Poster Framing:** "Full-bleed 16:9 art-directed digital poster / editorial Hero cover, above-the-fold only, no browser window chrome, no generic web wireframe boxes."
-2. **Material, Light & Exact Palette:** Describe the physical/digital medium (e.g., warm cotton paper, brushed anodized metal, refractive optical glass, raw architectural stone) + exact palette hexes from `spec/02-design-system.json`.
-3. **Focal Artistic Element:** Describe the bespoke sculptural, photographic, or graphic centerpiece from `spec/01-creative-brief.json` with dramatic composition and lighting.
-4. **Intentional Typography & Copy Integration:** Integrate the `Vergecraft Labs` mark, minimal 4-link nav, subtle `1 Free MVP Slot Open This Month` note, monumental headline, concise 1-sentence subheadline, and organic async CTAs (`Test AI Architect`, `Submit Your Idea`) so every text element feels native to the poster layout—not pasted-on template buttons.
-5. **Spatial Tension & Negative Space:** Specify 35–45% intentional negative space and asymmetric/editorial balance.
-6. **Craft & Realism:** Museum-grade print/industrial design craft, crisp optical kerning, tactile surface grain, studio-grade lighting.
-7. **Negative Constraints:** "Do NOT look like a generic SaaS landing page or Figma wireframe; no pill-badge + input-box template clutter, no fake company logos, no stock-photo people/avatars, no exclamation marks, no 'Book a Call' buttons, no purple-cyan glowing blobs."
+### Execution Rules
+1. **Primary (`image-generator`):** Try `image-generator` first with a pure graphic poster prompt built from `spec/01-creative-brief.json` (zero web navbars, zero rectangular/pill CTA buttons, 3-plane Z-depth) and save to `design ideas/hero-prototypes/<slug>/spec/preview.jpg`.
+2. **Fallback (if `image-generator` fails or hits quota `RESOURCE_EXHAUSTED` / HTTP 429):** Search open graphic/poster/editorial image sources (e.g., `https://api.openverse.org/v1/images/?q=...` or `search_web` / `browser`) for the **closest high-craft visual style match** to `spec/01-creative-brief.json` (palette, material, depth, composition). Ignore any unrelated text inside the reference image—the goal in Stage A is purely evaluating the graphic direction. Download the verified image to `design ideas/hero-prototypes/<slug>/spec/reference-preview.<ext>` and inspect it via `read_file` (never bypass CAPTCHAs or paywalls).
+3. Update `design ideas/ideas-ledger.json` (`status: "image_pending_approval"`, `preview_image: "./hero-prototypes/<slug>/spec/<file>"`) and **STOP** for user approval.
+4. Only if the user **approves** does Stage B (`design_systems_architect`, `copy_ux_strategist`, `motion_interaction_designer`, `senior_frontend_architect`, `senior_frontend_developer`) run. If **rejected**, mark `"rejected_at_preview"` and stop.
 
-After generating the image, **stop and present it to the user**. Only proceed to Stage B (`motion_interaction_designer`, `senior_frontend_architect`, `senior_frontend_developer`) if the user approves; otherwise mark `"rejected_at_preview"` with the user's feedback in `design ideas/ideas-ledger.json`.
+### Quota-Exhausted Fallback: Web Style-Reference Image
+If `image-generator` fails with `RESOURCE_EXHAUSTED` (HTTP 429):
+1. Search the web (`search_web`) for an open, high-resolution graphic design poster, 3D/optical artwork, or editorial print image matching the concept's visual style, color chemistry, and depth mood (ignore the text/content in the reference image—the goal in Stage A is purely evaluating the graphic style).
+2. Download the verified image file to `design ideas/hero-prototypes/<slug>/spec/reference-preview.<ext>` (never bypass CAPTCHAs or paywalls).
+3. Set `ideas-ledger.json` `status: "image_pending_approval"`, `preview_image: "./hero-prototypes/<slug>/spec/reference-preview.<ext>"`, and present the downloaded style reference + `spec/01..03` summary to the user for approval.
 
 ---
 

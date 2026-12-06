@@ -23,6 +23,32 @@
       "prototype_path": "./hero-prototypes/_starter/index.html",
       "outcome_notes": "Baseline template scaffold; excluded from creative inspiration so new concepts remain distinct.",
       "updated_at": "2026-12-06"
+    },
+    {
+      "slug": "01-oxblood-titanium-ribbon-poster",
+      "title": "Oxblood Lacquer & Folded Titanium Kinetic Ribbon Poster",
+      "based_on": null,
+      "aesthetic_thesis": "Pure Tokyo TDC / Studio Dumbar exhibition poster in smoked-oxblood lacquer (#140A0C) and chalk-ivory (#F2EDE4) with a diagonal brushed-titanium & smoked-amber resin kinetic ribbon interlocking across 3 Z-depth planes with monumental condensed typography—zero web chrome.",
+      "layout_archetype": "3-Plane Z-Depth Graphic Poster (Interlocking Background/Midground/Foreground Sculpture & Edge-Bleeding Type, Zero Web Navbar or Buttons)",
+      "signature_wow_moment": "Sculptural brushed-titanium & translucent smoked-amber resin ribbon weaving physically through monumental condensed typography with cast occlusion shadows and depth-of-field.",
+      "status": "rejected_at_preview",
+      "preview_image": "./hero-prototypes/01-oxblood-titanium-ribbon-poster/spec/preview.jpg",
+      "prototype_path": null,
+      "outcome_notes": "Rejected by user at graphic poster preview. Keep as quality benchmark for pure graphic poster depth while generating fresh directions.",
+      "updated_at": "2026-12-06"
+    },
+    {
+      "slug": "02-alabaster-cobalt-prism-monolith",
+      "title": "Alabaster Gallery & Refractive Cobalt Prism Monolith Poster",
+      "based_on": null,
+      "aesthetic_thesis": "High-key sunlit warm-alabaster travertine gallery poster (#F5F3EE) with an off-center vertical monolith of translucent deep-cobalt borosilicate glass and frosted quartz casting ultramarine caustics, counterbalanced by diagonal editorial serif typography across 3 Z-depth planes.",
+      "layout_archetype": "Diagonal Counterbalance 3-Plane Graphic Poster (Upper-Left Serif / 62%-Axis Vertical Optical Monolith / Lower-Right Serif, Zero Web Chrome)",
+      "signature_wow_moment": "Translucent deep-cobalt borosilicate glass and frosted-quartz monolith optically refracting upper-left serif letterforms while projecting luminous ultramarine caustics onto fluted alabaster plaster.",
+      "status": "image_pending_approval",
+      "preview_image": "./hero-prototypes/02-alabaster-cobalt-prism-monolith/spec/reference-preview.jpg",
+      "prototype_path": null,
+      "outcome_notes": "Stage A pure graphic poster plan complete (spec/01..03). Downloaded web style-reference image via Openverse fallback (image-generator HTTP 429 quota exhausted) for user approval.",
+      "updated_at": "2026-12-06"
     }
   ]
 }

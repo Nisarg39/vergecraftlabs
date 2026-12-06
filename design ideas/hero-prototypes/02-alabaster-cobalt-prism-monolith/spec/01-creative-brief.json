@@ -1,0 +1,55 @@
+{
+  "slug": "02-alabaster-cobalt-prism-monolith",
+  "concept_title": "Alabaster Gallery & Refractive Cobalt Prism Monolith Poster",
+  "aesthetic_thesis": "High-key Milanese optical architecture meets Swiss editorial exhibition poster: sunlit warm-alabaster travertine gallery field (#F5F3EE) and matte carbon ink (#111318) anchored by an asymmetric vertical monolith of precision-beveled refractive cobalt borosilicate glass (#0E3A8A) and frosted quartz casting prismatic caustics across 3 Z-depth planes, paired with asymmetric split monumental editorial serif typography—zero web chrome.",
+  "background_plane": {
+    "surface_and_material": "Warm matte alabaster-limestone gallery wall (#F5F3EE) with subtle vertical architectural fluting on the right third, micro-porous mineral plaster grain, and a soft radial tonal falloff toward cool limestone shadow (#E6E2D8) at the lower corners.",
+    "lighting_and_atmosphere": "Crisp, raking late-afternoon architectural sunlight entering from the upper-left at 32 degrees, creating a clean diagonal light wash, subtle atmospheric dust-free gallery clarity, and realistic soft penumbral shadow gradients behind the midground glass.",
+    "depth_cues": "Shallow architectural depth-of-field softening the distant fluted alabaster grooves slightly while keeping the foreground contact plane razor-sharp."
+  },
+  "midground_focal": {
+    "sculptural_form": "An off-center, vertical interlocking stack of three precision-machined, chamfered optical blocks: a tall translucent deep-cobalt borosilicate glass prism, a cantilevered frosted-quartz cylinder, and a razor-thin polished obsidian-slate baseplate.",
+    "material_physics_and_optics": "Physical glass refraction and chromatic edge dispersion along 45-degree beveled facets, internal specular highlights, and luminous ultramarine-cobalt caustics (#1D4ED8 to #60A5FA) projected onto the alabaster ground to the lower-right.",
+    "spatial_placement": "Positioned asymmetrically along the 62% horizontal axis, spanning vertically from the upper-middle to lower-middle field, physically overlapping and refracting portions of the foreground display letterforms behind its translucent edges."
+  },
+  "foreground_plane": {
+    "typographic_personality": "Monumental, high-contrast modern editorial serif (razor-sharp hairline serifs, deep ink traps, tight -0.03em tracking) paired with crisp 8pt tabular geometric monospace for archival registration marks.",
+    "spatial_composition": "Asymmetric diagonal-counterbalance tension: oversized 'FROM RAW IDEA' anchored upper-left bleeding near the left margin, counterbalanced by 'TO SHIPPED PRODUCT' anchored lower-right—with key letterforms passing physically behind the translucent cobalt glass edge so they optically refract and shift in Z-depth.",
+    "minimal_poster_credits": {
+      "studio_stamp": "VERGECRAFT LABS",
+      "poster_title": "FROM RAW IDEA TO SHIPPED PRODUCT",
+      "studio_essence": "AI-POWERED V0.1 MVPS IN 5–7 DAYS",
+      "micro_annotations": [
+        "01 FREE SLOT / MONTH",
+        "V0.1 — ARCHIVAL EDITION"
+      ]
+    },
+    "graphic_registration_marks": "Fine 0.5px hairline registration crosshairs and a minimal vertical axis rule in matte carbon (#111318 at 28% opacity) framing the left margin."
+  },
+  "color_and_material_chemistry": {
+    "theme_polarity": "High-key sunlit architectural light mode",
+    "primary_ground": "#F5F3EE",
+    "secondary_stone_shadow": "#E6E2D8",
+    "primary_ink": "#111318",
+    "muted_ink": "#57585E",
+    "focal_accent_cobalt": "#0E3A8A",
+    "caustic_highlight_cobalt": "#2563EB",
+    "live_slot_indicator": "#0E3A8A",
+    "surface_finishes": [
+      "Honed matte alabaster-limestone plaster",
+      "Optical-grade beveled cobalt borosilicate glass",
+      "Sandblasted frosted-quartz cylinder",
+      "Matte carbon letterpress ink"
+    ]
+  },
+  "anti_patterns_banned": [
+    "Top horizontal web navigation bars or menu links",
+    "Rectangular or pill-shaped CTA buttons",
+    "HTML/CSS input boxes, form fields, or SaaS column grids",
+    "Dark oxblood lacquer (#140A0C), smoked-amber resin, or brushed-titanium ribbons from concept 01",
+    "Centered stacked condensed uppercase sans-serif typography from concept 01",
+    "Fake client logos, fabricated testimonials, stock photos, or personal founder names",
+    "Exclamation marks, hype buzzwords, or calendar booking links",
+    "Flat 2D vector gradients lacking physical Z-depth, refraction, or cast shadows"
+  ]
+}

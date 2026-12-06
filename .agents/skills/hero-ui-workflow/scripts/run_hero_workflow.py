@@ -3,11 +3,11 @@ Antigravity `run_workflow` orchestration script for Vergecraft Labs
 Award-Level Hero Section UI Prototyping (Two-Stage Token-Saving Flow).
 
 Stage A (`phase_mode="plan_only"`):
-  Creative Director -> Design System + Hero Copy -> Stop for Image Preview & User Approval.
-  (Zero engineering/motion/CDN planning tokens spent until approved.)
+  Creative Director -> Save 01-creative-brief.json -> Try image-generator for preview.jpg (else download closest web style-reference image) -> Stop for User Approval.
+  (Zero Design System, Copy, Motion, CDN, or Code tokens spent until approved.)
 
 Stage B (`phase_mode="build_approved"`):
-  Motion Designer + Senior Frontend Architect -> Senior Developer Build -> QA & Polish Loop.
+  Design System + Copy + Motion -> Senior Frontend Architect (Asset-vs-Code Split) -> Senior Developer Build -> QA & Polish Loop.
 
 Expected `Args` dict:
 {

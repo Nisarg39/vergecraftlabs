@@ -1,0 +1,52 @@
+{
+  "slug": "02-alabaster-cobalt-prism-monolith",
+  "system_type": "pure_graphic_poster_design_system",
+  "web_chrome_excluded": true,
+  "color_and_ink_chemistry": {
+    "theme_polarity": "high-key-sunlit-architectural-light",
+    "tokens": {
+      "ground_alabaster_limestone": "#F5F3EE",
+      "ground_stone_shadow": "#E6E2D8",
+      "ink_matte_carbon": "#111318",
+      "ink_muted_graphite": "#57585E",
+      "accent_cobalt_borosilicate": "#0E3A8A",
+      "accent_caustic_ultramarine": "#2563EB",
+      "caustic_dispersion_highlight": "#60A5FA",
+      "obsidian_slate_base": "#181B22"
+    },
+    "wcag_contrast_audit": {
+      "matte_carbon_on_alabaster": "16.75:1",
+      "muted_graphite_on_alabaster": "6.39:1",
+      "cobalt_borosilicate_on_alabaster": "9.50:1",
+      "caustic_ultramarine_on_alabaster": "4.66:1"
+    }
+  },
+  "typography_system": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap",
+    "display_serif": {
+      "family": "'Instrument Serif', Georgia, serif",
+      "font_weight": 400,
+      "font_size_clamp": "clamp(3.25rem, 7.2vw, 6.75rem)",
+      "line_height": 0.9,
+      "letter_spacing": "-0.03em",
+      "text_transform": "uppercase"
+    },
+    "archival_mono": {
+      "family": "'IBM Plex Mono', monospace",
+      "font_size": "0.667rem",
+      "letter_spacing": "0.14em",
+      "text_transform": "uppercase"
+    }
+  },
+  "z_depth_plane_hierarchy": {
+    "z_background_alabaster": 10,
+    "z_type_diagonal_upper": 20,
+    "z_cobalt_monolith_mid": 30,
+    "z_type_diagonal_lower": 40,
+    "z_colophon": 50
+  },
+  "surface_and_grain_specs": {
+    "opacity": 0.032,
+    "base_frequency": 0.78
+  }
+}

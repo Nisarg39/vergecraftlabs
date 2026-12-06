@@ -1,0 +1,71 @@
+{
+  "slug": "05-oxblood-titanium-ribbon-poster",
+  "concept_title": "Oxblood Lacquer & Folded Titanium Kinetic Ribbon Poster",
+  "system_mode": "pure_graphic_poster_stage_a",
+  "color_and_ink_chemistry": {
+    "theme_polarity": "deep_oxblood_lacquer_dark",
+    "pigments_and_materials": {
+      "primary_ground": "#140A0C",
+      "ground_gradient_stop": "#261116",
+      "atmospheric_bloom": "#2A1217",
+      "primary_ink": "#F2EDE4",
+      "secondary_ink": "#9E8D8A",
+      "accent": "#E5422B",
+      "sculpture_titanium": "#3A3537",
+      "sculpture_resin": "#B86B35"
+    },
+    "hairline_rules": {
+      "registration_crosshair": "rgba(242, 237, 228, 0.14)",
+      "margin_tick": "rgba(158, 141, 138, 0.18)"
+    },
+    "wcag_contrast_audit": {
+      "chalk_ivory_on_smoked_oxblood": "16.7:1",
+      "warm_ash_on_smoked_oxblood": "6.15:1",
+      "signal_vermilion_on_smoked_oxblood": "4.77:1"
+    }
+  },
+  "typography_system": {
+    "pairing_strategy": "Condensed Monumental Grotesque Display + Archival Technical Monospace",
+    "cdn_font_import": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap",
+    "families": {
+      "display": "'Barlow Condensed', sans-serif",
+      "colophon_mono": "'IBM Plex Mono', monospace"
+    },
+    "scale_and_optical_math": {
+      "poster_title": {
+        "copy": "FROM RAW IDEA / TO SHIPPED PRODUCT",
+        "font_size": "clamp(4.25rem, 11.5vw, 10.5rem)",
+        "font_weight": 800,
+        "line_height": 0.86,
+        "letter_spacing": "-0.035em",
+        "text_transform": "uppercase"
+      },
+      "studio_stamp": {
+        "copy": "VERGECRAFT LABS",
+        "font_size": "0.625rem",
+        "letter_spacing": "0.22em"
+      },
+      "studio_essence": {
+        "copy": "AI-POWERED V0.1 MVPS IN 5–7 DAYS",
+        "font_size": "0.6875rem",
+        "letter_spacing": "0.14em"
+      },
+      "slot_annotation": {
+        "copy": "01 FREE SLOT / MONTH",
+        "font_size": "0.6875rem",
+        "letter_spacing": "0.16em"
+      }
+    }
+  },
+  "z_depth_hierarchy": {
+    "z_background": 1,
+    "z_type_back": 2,
+    "z_sculpture_mid": 3,
+    "z_type_front": 4,
+    "z_colophon": 5
+  },
+  "print_and_silkscreen_grain": {
+    "substrate": "Matte archival cotton rag with deep smoked-oxblood lacquer overprint",
+    "opacity": 0.032
+  }
+}

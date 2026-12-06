@@ -1,0 +1,25 @@
+{
+  "slug": "05-oxblood-titanium-ribbon-poster",
+  "concept_title": "Oxblood Lacquer & Folded Titanium Kinetic Ribbon Poster",
+  "aesthetic_thesis": "A museum-grade 16:9 Tokyo TDC and Studio Dumbar exhibition poster in deep smoked-oxblood lacquer (#140A0C) and chalk-ivory (#F2EDE4), where a sweeping, diagonally suspended sculpture of brushed dark titanium and translucent smoked-amber resin physically interlocks with monumental, edge-bleeding condensed typography across three distinct Z-depth planes—completely free of web chrome, navbars, or UI buttons.",
+  "background_plane": "Deep smoked-oxblood to carbon-umber atmospheric void (#140A0C to #261116) illuminated by a soft, directional warm-amber studio light falloff sweeping from upper-left to lower-right. Subtle silkscreen-on-cotton-rag micro-grain and ultra-faint 0.5px archival corner registration crosshairs establish physical print scale while preserving 40% quiet negative space.",
+  "midground_focal": "A bold, diagonal sculptural ribbon crafted from precision-milled brushed dark titanium laminated with translucent smoked-amber resin, twisting smoothly through 3D space from lower-left toward upper-right. Realistic studio depth-of-field keeps the central inflection razor-sharp while the distant tail softly defocuses, with crisp anisotropic specular highlights along the machined bevels and soft ambient occlusion shadows cast onto both the background haze and occluded type.",
+  "foreground_plane": "Monumental, ultra-tight condensed grotesque display typography ('FROM RAW IDEA / TO SHIPPED PRODUCT') in chalk-ivory (#F2EDE4) and signal-vermilion (#E5422B) that physically weaves behind, through, and in front of the titanium-amber ribbon—the upper letterforms pass behind the sculpture under its cast shadow while the lower monumental word 'SHIPPED' slices cleanly across the foreground plane. Minimal archival poster credits only: a vertical 'VERGECRAFT LABS' colophon stamp along the left margin, 'AI-POWERED V0.1 MVPS IN 5–7 DAYS' in 8pt tracked mono at bottom-left, and '01 FREE SLOT / MONTH' with a 4px vermilion registration dot at bottom-right.",
+  "color_and_material_chemistry": {
+    "primary_ground": "#140A0C (Smoked Oxblood Lacquer)",
+    "atmospheric_bloom": "#2A1217 (Warm Burgundy Haze)",
+    "primary_ink": "#F2EDE4 (Chalk Ivory Silkscreen Ink)",
+    "secondary_ink": "#9E8D8A (Muted Warm Ash)",
+    "accent": "#E5422B (Signal Vermilion)",
+    "sculpture_materials": "Brushed gunmetal titanium (#3A3537) with anisotropic specular edge highlights, paired with translucent smoked-amber cast resin (#B86B35) and soft directional studio rim lighting"
+  },
+  "anti_patterns_banned": [
+    "Top horizontal web navigation bar or text links",
+    "Rectangular, pill, or ghost CTA buttons",
+    "Web columns, cards, input boxes, or SaaS wireframe boxes",
+    "Flat 2D Left-Copy / Right-Visual website split",
+    "Glass prisms, bronze monoliths, cobalt wire-to-solid forms, or sage limestone reliefs",
+    "Fake client logos, testimonials, stock people, or solo-founder pronouns",
+    "Exclamation marks or calendar booking CTAs"
+  ]
+}

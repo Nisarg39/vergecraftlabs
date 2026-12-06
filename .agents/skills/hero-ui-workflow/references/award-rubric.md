@@ -34,9 +34,9 @@ If ANY single item below is true, the prototype automatically FAILS regardless o
 - **< 7 (Reject):** Generic default typography, loose display leading, poor contrast, or messy alignment.
 
 ### Pillar 2 — Originality, Poster Art Direction & Anti-Slop (0–10)
-- **9–10 (Award Caliber):** Looks like an intentional, museum-grade exhibition poster or Awwwards Site of the Day cover—never a generic SaaS wireframe. Features a genuinely fresh color palette, typography pairing, bespoke focal artwork/material, and UI design system clearly distinct from `_starter` and every other entry in `design ideas/ideas-ledger.json`.
-- **7–8 (Good, Not Award-Winning):** Polished modern web hero, but feels like a standard web-component layout rather than intentional poster-grade art direction, or borrows too heavily from an earlier prototype.
-- **< 7 (Reject):** Generic SaaS wireframe, cliché AI-landing-page tropes, or recycled palette/design system.
+- **9–10 (Award Caliber):** Looks like an intentional, museum-grade exhibition poster or Awwwards Site of the Day cover—never a generic SaaS wireframe. Features a genuinely fresh color palette, typography pairing, **unique spatial layout architecture**, bespoke focal artwork/material, and UI design system clearly distinct from `_starter` and every other entry in `design ideas/ideas-ledger.json`.
+- **7–8 (Good, Not Award-Winning):** Polished modern web hero, but feels like a standard web-component layout or repeats the same layout structure (e.g., another Left-Copy / Right-Visual split) from an earlier ledger entry.
+- **< 7 (Reject):** Generic SaaS wireframe, cliché AI-landing-page tropes, or recycled palette/layout/design system.
 
 ### Pillar 3 — Above-the-Fold Composition & Spatial Rhythm (0–10)
 - **9–10 (Award Caliber):** Effortless visual balance within `100svh` at `1440×900` and `1280×800`; generous intentional whitespace; clear focal entry point (Slot scarcity → Headline → Subheadline → Async CTA → Hero Centerpiece); graceful, crisp vertical rhythm on `390×844` mobile with zero crowding.
