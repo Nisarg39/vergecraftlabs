@@ -1,3 +1,5 @@
+import { createCoreElectricArcs } from "./quantum-core-arcs.js";
+
 const HOLO_SHELL_VERT = /* glsl */ `
   varying vec3 vNormalW;
   varying vec3 vViewDir;
@@ -170,6 +172,7 @@ export function createHologramCore(THREE) {
   const holoParticles = new THREE.Points(pGeo, pMat);
 
   const coreLight = new THREE.PointLight(0x34e89e, 5.4, 8.0, 1.3);
+  const coreArcs = createCoreElectricArcs(THREE, coreLight);
 
   sphereGroup.add(
     holoShell,
@@ -181,6 +184,7 @@ export function createHologramCore(THREE) {
     holoRingA,
     holoRingB,
     holoParticles,
+    coreArcs.localGroup,
     coreLight
   );
 
@@ -207,6 +211,8 @@ export function createHologramCore(THREE) {
     holoRingA,
     holoRingB,
     holoBeam,
+    wellArcsGroup: coreArcs.wellGroup,
+    updateCoreArcs: coreArcs.update,
     hologramUniforms: uniforms,
   };
 }

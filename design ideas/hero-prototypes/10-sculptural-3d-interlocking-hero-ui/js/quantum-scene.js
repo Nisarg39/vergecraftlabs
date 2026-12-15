@@ -155,6 +155,7 @@ export async function initQuantumScene({ canvas, state, onHoverLabel, signal }) 
     qModel.holoRingA.rotation.z = t * 0.35;
     qModel.holoRingB.rotation.z = -t * 0.28;
     qModel.hologramUniforms.uTime.value = t;
+    qModel.updateCoreArcs?.(dt, state.reducedMotion, qModel.sphereGroup.position.y);
     qModel.hudGroup.rotation.y = Math.sin(t * 0.45) * 0.16;
 
     ndc.set(state.pointer.nx, -state.pointer.ny);

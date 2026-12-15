@@ -105,9 +105,9 @@ export function createQuantumComputer3D(THREE, tex) {
   torusGroup.add(outerTorus, innerTorus, helixA, helixB, lowerSkirt, innerBezel, wellDisc, energyRing);
   root.add(torusGroup);
 
-  // 2. Volumetric Projected Quantum Hologram Core
+  // 2. Volumetric Projected Quantum Hologram Core + Electric Crust Arcs
   const holo = createHologramCore(THREE);
-  root.add(holo.holoBeam, holo.sphereGroup);
+  root.add(holo.holoBeam, holo.wellArcsGroup, holo.sphereGroup);
 
   // 3. Curved Translucent Holographic HUD Visor Screens
   const hudGroup = new THREE.Group();
@@ -147,6 +147,7 @@ export function createQuantumComputer3D(THREE, tex) {
     holoRingA: holo.holoRingA,
     holoRingB: holo.holoRingB,
     hologramUniforms: holo.hologramUniforms,
+    updateCoreArcs: holo.updateCoreArcs,
     hudGroup,
   };
 }
