@@ -92,7 +92,6 @@ export async function initQuantumScene({ canvas, state, onHoverLabel, signal }) 
 
   window.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || e.target.closest("button, a, input, textarea, aside")) return;
-    if (!isOverModel) return;
     drag.active = true;
     drag.lastX = e.clientX;
     drag.lastY = e.clientY;
@@ -105,8 +104,7 @@ export async function initQuantumScene({ canvas, state, onHoverLabel, signal }) 
     drag.lastX = e.clientX;
     drag.lastY = e.clientY;
     drag.targetY += dx * 0.0085;
-    // Clamp pitch strictly between 0.14 rad (eye-level) and 0.92 rad (top-down) so bottom is never exposed
-    drag.targetX = Math.max(0.14, Math.min(0.92, drag.targetX + dy * 0.006));
+    drag.targetX += dy * 0.0075;
   }, { passive: true, signal });
 
   const endDrag = () => { drag.active = false; };
@@ -134,9 +132,9 @@ export async function initQuantumScene({ canvas, state, onHoverLabel, signal }) 
     rig.scale.setScalar(baseScale);
     const pulse = Math.sin(t * 1.1);
     const bobY = pulse * 0.05;
-    // Position remains locked at center (x: 0, z: 0); drag only rotates around center
+    // Position remains locked at center (x: 0, z: 0); drag rotates full 360° around center
     rig.position.set(0, (mobile ? -0.10 : -0.14) + bobY, 0);
-    const rotX = Math.max(0.12, Math.min(0.95, drag.curX + sm.y * 0.08));
+    const rotX = drag.curX + sm.y * 0.08;
     const rotY = drag.curY + sm.x * 0.18;
     rig.rotation.set(rotX, rotY, 0);
 

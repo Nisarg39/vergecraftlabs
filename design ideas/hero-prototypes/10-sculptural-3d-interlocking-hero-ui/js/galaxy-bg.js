@@ -39,7 +39,7 @@ export async function initGalaxyBackground({ canvas, state, signal }) {
   const scene = new THREE.Scene();
   scene.environment = envTex;
   scene.environmentIntensity = 0.52;
-  scene.fog = new THREE.FogExp2(0x050915, 0.046);
+  scene.fog = new THREE.FogExp2(0x050915, 0.032);
 
   // Match the foreground quantum computer's perspective FOV & camera elevation for seamless 3D unity
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
@@ -126,8 +126,8 @@ export async function initGalaxyBackground({ canvas, state, signal }) {
     camera.lookAt(0, -0.2, -3.2);
 
     rootRig.position.y = -0.35 + rigSmooth.bobY * 0.75;
-    rootRig.rotation.x = 0.56 + (rigSmooth.rotX - 0.56) * 0.65;
-    rootRig.rotation.y = rigSmooth.rotY * 0.35;
+    rootRig.rotation.x = rigSmooth.rotX;
+    rootRig.rotation.y = rigSmooth.rotY;
 
     const activeHover = state.reducedMotion ? 0 : sm.hover;
     const activePulse = state.reducedMotion ? 0 : pose.pulse;

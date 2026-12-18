@@ -27,25 +27,25 @@ export function createQuantumTextures(THREE) {
   };
 
   const torusMap = setRepeat(makeCanvas(THREE, 1024, (ctx, s) => {
-    // Brushed pearl-titanium base
+    // Brushed Cryo-Silver / Satin Titanium base (stands out cleanly from dark background rings)
     const base = ctx.createLinearGradient(0, 0, 0, s);
-    base.addColorStop(0, "#cfd8e4");
-    base.addColorStop(0.5, "#e2e8f0");
-    base.addColorStop(1, "#c5d0de");
+    base.addColorStop(0, "#7c8ea4");
+    base.addColorStop(0.5, "#a6b5c8");
+    base.addColorStop(1, "#728399");
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, s, s);
 
-    // Subtle circumferential brushed metal grain
+    // Subtle circumferential brushed titanium grain
     for (let i = 0; i < 1600; i++) {
       const y = (i * 19.3) % s;
       const x = (i * 137) % s;
       const w = 36 + (i % 90);
-      ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.08)" : "rgba(15,23,42,0.045)";
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255, 255, 255, 0.14)" : "rgba(15, 23, 42, 0.08)";
       ctx.fillRect(x, y, w, 1.5);
     }
 
     // Precision panel seams (circumferential & radial)
-    ctx.strokeStyle = "#334155";
+    ctx.strokeStyle = "#1e293b";
     ctx.lineWidth = 4;
     for (const y of [s * 0.22, s * 0.5, s * 0.78]) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
@@ -54,30 +54,30 @@ export function createQuantumTextures(THREE) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, s); ctx.stroke();
     }
 
-    // Specular bevel highlights next to seams
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    // Crisp silver-white bevel highlights next to seams
+    ctx.strokeStyle = "rgba(241, 245, 249, 0.52)";
     ctx.lineWidth = 2;
     for (const y of [s * 0.22 + 3, s * 0.5 + 3, s * 0.78 + 3]) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(s, y); ctx.stroke();
     }
 
-    // Recessed cryo-cooling louver vents (clean machined slots, no jagged holes)
+    // Recessed cryo-cooling louver vents
     const slotCols = 8;
     for (let c = 0; c < slotCols; c++) {
       const sx = (c + 0.5) * (s / slotCols) - 24;
       for (const sy of [s * 0.31, s * 0.62]) {
-        ctx.fillStyle = "#111a2e";
+        ctx.fillStyle = "#0b1324";
         ctx.beginPath();
         ctx.roundRect(sx, sy, 48, 22, 6);
         ctx.fill();
-        ctx.strokeStyle = "#64748b";
+        ctx.strokeStyle = "#52637a";
         ctx.lineWidth = 2;
         ctx.stroke();
       }
     }
 
     // Micro-fastener rivets along panel corners
-    ctx.fillStyle = "#475569";
+    ctx.fillStyle = "#334155";
     for (const x of [s * 0.25, s * 0.5, s * 0.75]) {
       for (const y of [s * 0.22, s * 0.5, s * 0.78]) {
         for (const ox of [-14, 14]) {

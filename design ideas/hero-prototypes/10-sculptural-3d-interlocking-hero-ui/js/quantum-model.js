@@ -32,20 +32,20 @@ export function createQuantumComputer3D(THREE, tex) {
     roughnessMap: tex.torusRoughness,
     emissiveMap: tex.torusEmissive,
     emissive: 0xffffff,
-    emissiveIntensity: 0.65,
-    metalness: 0.42,
-    roughness: 0.28,
-    clearcoat: 0.88,
+    emissiveIntensity: 0.85,
+    metalness: 0.66,
+    roughness: 0.24,
+    clearcoat: 0.92,
     clearcoatRoughness: 0.12,
   });
 
   const ceramicSolid = new THREE.MeshPhysicalMaterial({
-    color: 0xd0d9e4,
+    color: 0x8fa0b5,
     bumpMap: tex.ceramicBump,
     bumpScale: 0.006,
-    metalness: 0.34,
+    metalness: 0.66,
     roughness: 0.24,
-    clearcoat: 0.88,
+    clearcoat: 0.9,
   });
 
   const darkTitanium = new THREE.MeshStandardMaterial({
@@ -54,11 +54,10 @@ export function createQuantumComputer3D(THREE, tex) {
     roughness: 0.24,
   });
 
-  const mirrorWell = new THREE.MeshPhysicalMaterial({
-    color: 0x070e1c,
-    metalness: 0.96,
-    roughness: 0.07,
-    clearcoat: 1.0,
+  const mirrorWell = new THREE.MeshStandardMaterial({
+    color: 0x050914,
+    metalness: 0.12,
+    roughness: 0.88,
   });
 
   const quantumCoreMat = new THREE.MeshStandardMaterial({
