@@ -1,90 +1,87 @@
 import { VIGNETTE_VERT, VIGNETTE_FRAG } from "./galaxy-shaders.js";
+import { createPipeTextures } from "./galaxy-textures.js";
 
-function createMachinedRingBump(THREE) {
-  const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 512;
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#808080";
-  ctx.fillRect(0, 0, 512, 512);
-
-  // Circumferential brushed titanium micro-grain
-  for (let i = 0; i < 1200; i++) {
-    const y = (i * 17.3) % 512;
-    const x = (i * 97) % 512;
-    const w = 40 + (i % 80);
-    ctx.fillStyle = i % 2 === 0 ? "#8e8e8e" : "#727272";
-    ctx.fillRect(x, y, w, 1.5);
-  }
-
-  // Precision panel grooves matching the foreground quantum computer
-  ctx.strokeStyle = "#262626";
-  ctx.lineWidth = 4;
-  for (const x of [128, 256, 384]) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke();
-  }
-  ctx.beginPath(); ctx.moveTo(0, 256); ctx.lineTo(512, 256); ctx.stroke();
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(6, 1);
-  return tex;
+function placeOnRing(obj, r, phi) {
+  obj.position.set(Math.cos(phi) * r, 0, Math.sin(phi) * r);
+  obj.rotation.y = -phi;
+  return obj;
 }
 
 export function createConcentricChamber(THREE) {
   const chamberGroup = new THREE.Group();
-  const bumpMap = createMachinedRingBump(THREE);
+  const tex = createPipeTextures(THREE);
 
-  const obsidianTitanium = new THREE.MeshPhysicalMaterial({
-    color: 0x0b152b,
-    metalness: 0.92,
-    roughness: 0.24,
-    clearcoat: 1.0,
+  const pipeArmorMat = new THREE.MeshPhysicalMaterial({
+    map: tex.pipeMap,
+    bumpMap: tex.pipeBump,
+    bumpScale: 0.022,
+    roughnessMap: tex.pipeRoughness,
+    emissiveMap: tex.pipeEmissive,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.55,
+    metalness: 0.88,
+    roughness: 0.26,
+    clearcoat: 0.96,
     clearcoatRoughness: 0.14,
-    bumpMap,
-    bumpScale: 0.012,
-    envMapIntensity: 0.9,
+    envMapIntensity: 0.95,
   });
 
-  const satinSlate = new THREE.MeshPhysicalMaterial({
-    color: 0x13223e,
-    metalness: 0.84,
-    roughness: 0.28,
+  const cryoSilverMat = new THREE.MeshPhysicalMaterial({
+    color: 0x6f84a0,
+    metalness: 0.88,
+    roughness: 0.22,
     clearcoat: 0.92,
-    clearcoatRoughness: 0.16,
-    bumpMap,
-    bumpScale: 0.009,
-    envMapIntensity: 0.85,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 0.95,
+  });
+
+  const darkClampMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0e192f,
+    metalness: 0.86,
+    roughness: 0.30,
+    clearcoat: 0.8,
+    bumpMap: tex.pipeBump,
+    bumpScale: 0.01,
   });
 
   const trimCyanMat = new THREE.MeshStandardMaterial({
     color: 0x38bdf8,
     emissive: 0x38bdf8,
-    emissiveIntensity: 1.15,
+    emissiveIntensity: 1.35,
     roughness: 0.2,
-    metalness: 0.5,
+    metalness: 0.4,
   });
 
   const trimMintMat = new THREE.MeshStandardMaterial({
     color: 0x34e89e,
     emissive: 0x34e89e,
-    emissiveIntensity: 1.2,
+    emissiveIntensity: 1.4,
     roughness: 0.2,
-    metalness: 0.5,
+    metalness: 0.4,
   });
 
-  // 5 Concentric stepped 3D machined titanium containment rings extending outward from the computer
+  const ledAmberMat = new THREE.MeshStandardMaterial({
+    color: 0xfacc15,
+    emissive: 0xfacc15,
+    emissiveIntensity: 1.45,
+    roughness: 0.2,
+    metalness: 0.3,
+  });
+
+  // 5 Concentric stepped 3D machined titanium cryo-conduit rings extending outward from the computer
   const specs = [
-    { r: 3.45, tube: 0.14, y: -0.35, arcs: 3, gap: 0.18, speed: 0.065, trim: "mint", lag: 1.0 },
-    { r: 4.85, tube: 0.18, y: -0.75, arcs: 4, gap: 0.16, speed: -0.048, trim: "cyan", lag: 0.82 },
-    { r: 6.45, tube: 0.22, y: -1.25, arcs: 3, gap: 0.20, speed: 0.034, trim: "mint", lag: 0.66 },
-    { r: 8.35, tube: 0.26, y: -1.85, arcs: 5, gap: 0.14, speed: -0.024, trim: "cyan", lag: 0.50 },
-    { r: 10.6, tube: 0.30, y: -2.55, arcs: 4, gap: 0.16, speed: 0.016, trim: "none", lag: 0.36 },
+    { r: 3.45, tube: 0.14, y: -0.35, arcs: 3, gap: 0.18, speed: 0.065, trim: "mint",  lag: 1.0,  collars: 2 },
+    { r: 4.85, tube: 0.18, y: -0.75, arcs: 4, gap: 0.16, speed: -0.048, trim: "cyan", lag: 0.82, collars: 2 },
+    { r: 6.45, tube: 0.22, y: -1.25, arcs: 3, gap: 0.20, speed: 0.034, trim: "mint",  lag: 0.66, collars: 3 },
+    { r: 8.35, tube: 0.26, y: -1.85, arcs: 5, gap: 0.14, speed: -0.024, trim: "cyan", lag: 0.50, collars: 3 },
+    { r: 10.6, tube: 0.30, y: -2.55, arcs: 4, gap: 0.16, speed: 0.016, trim: "mint",  lag: 0.36, collars: 3 },
   ];
 
   const rings = [];
-  const disposables = [bumpMap, obsidianTitanium, satinSlate, trimCyanMat, trimMintMat];
+  const disposables = [
+    tex.pipeMap, tex.pipeBump, tex.pipeRoughness, tex.pipeEmissive,
+    pipeArmorMat, cryoSilverMat, darkClampMat, trimCyanMat, trimMintMat, ledAmberMat,
+  ];
 
   specs.forEach((sp, idx) => {
     const ringPivot = new THREE.Group();
@@ -93,52 +90,102 @@ export function createConcentricChamber(THREE) {
     const ringSpin = new THREE.Group();
     const arcStep = (Math.PI * 2) / sp.arcs;
     const arcSpan = arcStep - sp.gap;
+    const accentMat = sp.trim === "mint" ? trimMintMat : trimCyanMat;
 
-    // Segmented machined titanium outer structural ring
-    const segGeo = new THREE.TorusGeometry(sp.r, sp.tube, 18, 56, arcSpan);
-    disposables.push(segGeo);
+    // 1. Main armored cryo-conduit pipe arc
+    const segGeo = new THREE.TorusGeometry(sp.r, sp.tube, 22, 64, arcSpan);
+    // 2. Parallel brushed cryo-silver secondary micro-conduit riding the upper-outer shoulder
+    const subPipeGeo = new THREE.TorusGeometry(sp.r + sp.tube * 0.84, sp.tube * 0.22, 12, 56, arcSpan * 0.94);
+    // 3. Recessed inner structural rail
+    const innerRailGeo = new THREE.TorusGeometry(sp.r - sp.tube * 0.96, sp.tube * 0.26, 12, 56, arcSpan * 0.94);
+    // 4. Hairline glowing optical energy bus tucked inside inner bevel
+    const trimGeo = new THREE.TorusGeometry(sp.r - sp.tube * 0.72, 0.014, 8, 56, arcSpan * 0.84);
 
-    // Subtle recessed inner bevel collar
-    const innerCollarGeo = new THREE.TorusGeometry(sp.r - sp.tube * 0.92, sp.tube * 0.28, 12, 48, arcSpan * 0.94);
-    disposables.push(innerCollarGeo);
+    // 5. End-cap induction flange geometries (caps both cut ends of every pipe arc cleanly)
+    const capBulkheadGeo = new THREE.CylinderGeometry(sp.tube * 1.18, sp.tube * 1.18, sp.tube * 0.34, 24);
+    capBulkheadGeo.rotateX(Math.PI / 2);
+    const capRingGeo = new THREE.TorusGeometry(sp.tube * 1.12, sp.tube * 0.13, 10, 24);
+    const capCoreGeo = new THREE.CylinderGeometry(sp.tube * 0.56, sp.tube * 0.56, sp.tube * 0.38, 18);
+    capCoreGeo.rotateX(Math.PI / 2);
 
-    // Hairline optical fiber trim tucked neatly into the inner bevel
-    const trimGeo = sp.trim !== "none"
-      ? new THREE.TorusGeometry(sp.r - sp.tube * 0.72, 0.012, 8, 48, arcSpan * 0.78)
-      : null;
-    if (trimGeo) disposables.push(trimGeo);
+    // 6. Mid-arc ribbed compression sleeve collar + saddle housing + radial heat-sink fin + LED pip
+    const sleeveRingGeo = new THREE.TorusGeometry(sp.tube * 1.07, sp.tube * 0.14, 10, 24);
+    const saddleGeo = new THREE.BoxGeometry(sp.tube * 2.55, sp.tube * 0.85, sp.tube * 0.95);
+    const finGeo = new THREE.BoxGeometry(sp.tube * 0.9, sp.tube * 0.22, sp.tube * 0.65);
+    const ledGeo = new THREE.BoxGeometry(sp.tube * 0.28, sp.tube * 0.16, sp.tube * 0.52);
 
-    // Machined clamp brackets at each segment seam
-    const clampGeo = new THREE.BoxGeometry(sp.tube * 2.35, sp.tube * 1.45, sp.tube * 0.75);
-    disposables.push(clampGeo);
+    disposables.push(
+      segGeo, subPipeGeo, innerRailGeo, trimGeo,
+      capBulkheadGeo, capRingGeo, capCoreGeo,
+      sleeveRingGeo, saddleGeo, finGeo, ledGeo
+    );
 
     for (let a = 0; a < sp.arcs; a++) {
       const startA = a * arcStep + idx * 0.55;
+      const endA = startA + arcSpan;
 
-      const segMesh = new THREE.Mesh(segGeo, idx % 2 === 0 ? obsidianTitanium : satinSlate);
+      const segMesh = new THREE.Mesh(segGeo, pipeArmorMat);
       segMesh.rotation.x = Math.PI / 2;
       segMesh.rotation.z = startA;
       ringSpin.add(segMesh);
 
-      const collarMesh = new THREE.Mesh(innerCollarGeo, idx % 2 === 0 ? satinSlate : obsidianTitanium);
-      collarMesh.rotation.x = Math.PI / 2;
-      collarMesh.rotation.z = startA + arcSpan * 0.03;
-      ringSpin.add(collarMesh);
+      const subPipe = new THREE.Mesh(subPipeGeo, cryoSilverMat);
+      subPipe.rotation.x = Math.PI / 2;
+      subPipe.rotation.z = startA + arcSpan * 0.03;
+      subPipe.position.y = sp.tube * 0.46;
+      ringSpin.add(subPipe);
 
-      if (trimGeo && (a % 2 === 0)) {
-        const trimMesh = new THREE.Mesh(trimGeo, sp.trim === "mint" ? trimMintMat : trimCyanMat);
+      const innerRail = new THREE.Mesh(innerRailGeo, darkClampMat);
+      innerRail.rotation.x = Math.PI / 2;
+      innerRail.rotation.z = startA + arcSpan * 0.03;
+      ringSpin.add(innerRail);
+
+      if (a % 2 === 0 || idx < 2) {
+        const trimMesh = new THREE.Mesh(trimGeo, accentMat);
         trimMesh.rotation.x = Math.PI / 2;
-        trimMesh.rotation.z = startA + arcSpan * 0.11;
-        trimMesh.position.y = sp.tube * 0.45;
+        trimMesh.rotation.z = startA + arcSpan * 0.08;
+        trimMesh.position.y = sp.tube * 0.44;
         ringSpin.add(trimMesh);
       }
 
-      // Precision titanium clamp right at segment end
-      const clampAngle = startA;
-      const clamp = new THREE.Mesh(clampGeo, satinSlate);
-      clamp.position.set(Math.cos(clampAngle) * sp.r, 0, -Math.sin(clampAngle) * sp.r);
-      clamp.rotation.y = clampAngle;
-      ringSpin.add(clamp);
+      // Machined induction coupling flanges sealing BOTH cut ends of each pipe segment
+      for (const endPhi of [startA, endA]) {
+        const flange = new THREE.Group();
+        flange.add(
+          new THREE.Mesh(capBulkheadGeo, darkClampMat),
+          new THREE.Mesh(capRingGeo, cryoSilverMat),
+          new THREE.Mesh(capCoreGeo, accentMat)
+        );
+        placeOnRing(flange, sp.r, endPhi);
+        ringSpin.add(flange);
+      }
+
+      // Ribbed compression collars + clamp housings + cooling fins spaced evenly along each arc
+      for (let c = 1; c <= sp.collars; c++) {
+        const phi = startA + (c / (sp.collars + 1)) * arcSpan;
+        const collar = new THREE.Group();
+
+        const ribL = new THREE.Mesh(sleeveRingGeo, cryoSilverMat);
+        ribL.position.z = -sp.tube * 0.34;
+        const ribR = new THREE.Mesh(sleeveRingGeo, cryoSilverMat);
+        ribR.position.z = sp.tube * 0.34;
+
+        const saddle = new THREE.Mesh(saddleGeo, darkClampMat);
+        saddle.position.y = sp.tube * 0.56;
+
+        // Outer radial cooling fin rib extending from the clamp
+        const fin = new THREE.Mesh(finGeo, cryoSilverMat);
+        fin.position.set(sp.tube * 1.45, sp.tube * 0.1, 0);
+
+        // Glowing micro-telemetry LED tucked on top of the saddle clamp
+        const ledMat = (idx + a + c) % 4 === 0 ? ledAmberMat : accentMat;
+        const led = new THREE.Mesh(ledGeo, ledMat);
+        led.position.set(0, sp.tube * 0.99, 0);
+
+        collar.add(ribL, ribR, saddle, fin, led);
+        placeOnRing(collar, sp.r, phi);
+        ringSpin.add(collar);
+      }
     }
 
     ringPivot.add(ringSpin);
