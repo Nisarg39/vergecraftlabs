@@ -176,82 +176,127 @@ export function createQuantumTextures(THREE) {
     }
   }, false);
 
-  // 2. Crisp high-contrast smoked cryo-glass HUD visor texture with neon-glowing graphs
+  // 2. Crisp transparent curved-glass HUD visor texture with optical sheen & neon code
   const hudTex = makeCanvas(THREE, 1024, (ctx, s) => {
     ctx.clearRect(0, 0, s, s);
+    const x0 = 28, y0 = 88, bw = s - 56, bh = s - 176;
 
-    // Balanced smoked cryo-glass backing: translucent enough to feel holographic, tinted enough for neon contrast
-    const grad = ctx.createLinearGradient(0, 80, 0, s - 80);
-    grad.addColorStop(0, "rgba(8, 22, 46, 0.34)");
-    grad.addColorStop(0.5, "rgba(6, 14, 32, 0.26)");
-    grad.addColorStop(1, "rgba(8, 26, 48, 0.34)");
+    // Translucent tinted glass body (preserves clear see-through look)
+    const grad = ctx.createLinearGradient(0, y0, 0, y0 + bh);
+    grad.addColorStop(0, "rgba(10, 28, 58, 0.36)");
+    grad.addColorStop(0.5, "rgba(6, 16, 36, 0.24)");
+    grad.addColorStop(1, "rgba(10, 32, 60, 0.36)");
     ctx.fillStyle = grad;
-    ctx.fillRect(28, 96, s - 56, s - 192);
+    ctx.fillRect(x0, y0, bw, bh);
 
+    // Diagonal optical glass reflection streaks (makes transparent glass unmistakably visible)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, y0, bw, bh);
+    ctx.clip();
+    const sheen = ctx.createLinearGradient(x0, y0, x0 + bw, y0 + bh);
+    sheen.addColorStop(0.0, "rgba(224, 246, 255, 0.0)");
+    sheen.addColorStop(0.28, "rgba(224, 246, 255, 0.13)");
+    sheen.addColorStop(0.38, "rgba(125, 211, 252, 0.03)");
+    sheen.addColorStop(0.66, "rgba(125, 211, 252, 0.09)");
+    sheen.addColorStop(0.76, "rgba(224, 246, 255, 0.0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(x0, y0, bw, bh);
+    ctx.restore();
+
+    // Glowing optical glass frame + bright top/bottom specular bevel edge
     ctx.save();
     ctx.shadowColor = "#38bdf8";
-    ctx.shadowBlur = 18;
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.95)";
-    ctx.lineWidth = 3.5;
-    ctx.strokeRect(28, 96, s - 56, s - 192);
+    ctx.shadowBlur = 22;
+    ctx.strokeStyle = "rgba(125, 224, 255, 0.98)";
+    ctx.lineWidth = 4.5;
+    ctx.strokeRect(x0, y0, bw, bh);
+    ctx.restore();
+
+    ctx.fillStyle = "rgba(224, 248, 255, 0.72)";
+    ctx.fillRect(x0 + 6, y0 + 2, bw - 12, 3);
+    ctx.fillRect(x0 + 6, y0 + bh - 5, bw - 12, 3);
+
+    // Precision glowing #34E89E mint corner reticles
+    ctx.save();
+    ctx.shadowColor = "#34e89e";
+    ctx.shadowBlur = 16;
+    ctx.strokeStyle = "#52f7b6";
+    ctx.lineWidth = 6;
+    const cl = 34;
+    for (const [cx, cy, dx, dy] of [[x0, y0, 1, 1], [x0 + bw, y0, -1, 1], [x0, y0 + bh, 1, -1], [x0 + bw, y0 + bh, -1, -1]]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx * cl, cy);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx, cy + dy * cl);
+      ctx.stroke();
+    }
     ctx.restore();
 
     // Subtle vertical code-indent guides
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.14)";
+    ctx.strokeStyle = "rgba(125, 211, 252, 0.18)";
     ctx.lineWidth = 1.5;
     for (const x of [130, 178, 226, 650]) {
-      ctx.beginPath(); ctx.moveTo(x, 174); ctx.lineTo(x, s - 120); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, 168); ctx.lineTo(x, s - 110); ctx.stroke();
     }
 
-    // Editor top header bar + red/yellow/mint window dots
-    ctx.fillStyle = "rgba(12, 26, 52, 0.65)";
-    ctx.fillRect(30, 98, s - 60, 62);
-    ctx.strokeStyle = "rgba(96, 239, 255, 0.35)";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(30, 160); ctx.lineTo(s - 30, 160); ctx.stroke();
+    // Translucent frosted editor header bar + glowing window dots
+    ctx.fillStyle = "rgba(12, 30, 62, 0.56)";
+    ctx.fillRect(x0 + 2, y0 + 2, bw - 4, 66);
+    ctx.strokeStyle = "rgba(125, 224, 255, 0.52)";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(x0 + 2, y0 + 68); ctx.lineTo(x0 + bw - 2, y0 + 68); ctx.stroke();
 
-    const dots = [{ x: 64, col: "#ff4d5a" }, { x: 92, col: "#facc15" }, { x: 120, col: "#34e89e" }];
+    const dots = [{ x: 66, col: "#ff4d5a" }, { x: 96, col: "#facc15" }, { x: 126, col: "#34e89e" }];
     for (const d of dots) {
       ctx.save();
       ctx.shadowColor = d.col;
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = 16;
       ctx.fillStyle = d.col;
       ctx.beginPath();
-      ctx.arc(d.x, 129, 8, 0, Math.PI * 2);
+      ctx.arc(d.x, y0 + 35, 9, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    ctx.font = "600 22px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#38bdf8";
-    ctx.fillText("mvp-core.ts", 156, 137);
-    ctx.fillStyle = "rgba(244, 247, 252, 0.55)";
-    ctx.fillText("ship.config.ts", 350, 137);
-    ctx.fillStyle = "#34e89e";
-    ctx.fillText("● LIVE BUILD", 790, 137);
+    ctx.font = "700 25px 'JetBrains Mono', monospace";
+    ctx.save();
+    ctx.shadowColor = "#38bdf8";
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = "#7dd3fc";
+    ctx.fillText("mvp-core.ts", 162, y0 + 44);
+    ctx.restore();
+    ctx.fillStyle = "rgba(244, 247, 252, 0.68)";
+    ctx.fillText("ship.config.ts", 374, y0 + 44);
+    ctx.save();
+    ctx.shadowColor = "#34e89e";
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = "#52f7b6";
+    ctx.fillText("● LIVE BUILD", 772, y0 + 44);
+    ctx.restore();
 
-    // Syntax-highlighted code lines with neon glow
+    // Bold, high-contrast syntax-highlighted code lines with neon glow
     const codeLines = [
-      [{ t: "import", c: "#ff4d5a" }, { t: " { ", c: "#f4f7fc" }, { t: "shipMVP", c: "#34e89e" }, { t: " } ", c: "#f4f7fc" }, { t: "from", c: "#ff4d5a" }, { t: " '@vergecraft/core';", c: "#facc15" }],
+      [{ t: "import", c: "#ff5e6a" }, { t: " { ", c: "#ffffff" }, { t: "shipMVP", c: "#52f7b6" }, { t: " } ", c: "#ffffff" }, { t: "from", c: "#ff5e6a" }, { t: " '@vergecraft/core';", c: "#fde047" }],
       [],
-      [{ t: "export async function", c: "#38bdf8" }, { t: " buildProduct", c: "#34e89e" }, { t: "(idea: RawIdea) {", c: "#f4f7fc" }],
-      [{ t: "  const", c: "#38bdf8" }, { t: " spec", c: "#f4f7fc" }, { t: " = await", c: "#ff4d5a" }, { t: " synthesize", c: "#34e89e" }, { t: "(idea.workflow);", c: "#f4f7fc" }],
-      [{ t: "  const", c: "#38bdf8" }, { t: " ui", c: "#f4f7fc" }, { t: "   = ", c: "#f4f7fc" }, { t: "compile3D", c: "#34e89e" }, { t: "(spec, { ", c: "#f4f7fc" }, { t: "days: 5", c: "#facc15" }, { t: " });", c: "#f4f7fc" }],
-      [{ t: "  return", c: "#ff4d5a" }, { t: " shipMVP", c: "#34e89e" }, { t: "(ui, { ", c: "#f4f7fc" }, { t: "target: 'v0.1'", c: "#facc15" }, { t: " });", c: "#f4f7fc" }],
-      [{ t: "}", c: "#f4f7fc" }],
+      [{ t: "export async function", c: "#7dd3fc" }, { t: " buildProduct", c: "#52f7b6" }, { t: "(idea) {", c: "#ffffff" }],
+      [{ t: "  const", c: "#7dd3fc" }, { t: " spec", c: "#ffffff" }, { t: " = await", c: "#ff5e6a" }, { t: " synthesize", c: "#52f7b6" }, { t: "(idea);", c: "#ffffff" }],
+      [{ t: "  const", c: "#7dd3fc" }, { t: " ui", c: "#ffffff" }, { t: "   = ", c: "#ffffff" }, { t: "compile3D", c: "#52f7b6" }, { t: "(spec, { ", c: "#ffffff" }, { t: "days: 5", c: "#fde047" }, { t: " });", c: "#ffffff" }],
+      [{ t: "  return", c: "#ff5e6a" }, { t: " shipMVP", c: "#52f7b6" }, { t: "(ui, { ", c: "#ffffff" }, { t: "v: '0.1'", c: "#fde047" }, { t: " });", c: "#ffffff" }],
+      [{ t: "}", c: "#ffffff" }],
     ];
 
-    ctx.font = "500 22px 'JetBrains Mono', monospace";
+    ctx.font = "700 26px 'JetBrains Mono', monospace";
     codeLines.forEach((tokens, row) => {
-      const y = 216 + row * 54;
-      ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
-      ctx.fillText(String(row + 1).padStart(2, "0"), 56, y);
+      const y = 214 + row * 56;
+      ctx.fillStyle = "rgba(186, 210, 240, 0.65)";
+      ctx.fillText(String(row + 1).padStart(2, "0"), 54, y);
 
-      let x = 110;
+      let x = 108;
       for (const tok of tokens) {
         ctx.save();
         ctx.shadowColor = tok.c;
-        ctx.shadowBlur = tok.c === "#f4f7fc" ? 6 : 16;
+        ctx.shadowBlur = tok.c === "#ffffff" ? 10 : 20;
         ctx.fillStyle = tok.c;
         ctx.fillText(tok.t, x, y);
         ctx.restore();
@@ -259,35 +304,35 @@ export function createQuantumTextures(THREE) {
       }
     });
 
-    // Glowing code cursor block on line 05
+    // Glowing code cursor block
     ctx.save();
     ctx.shadowColor = "#34e89e";
-    ctx.shadowBlur = 18;
-    ctx.fillStyle = "#34e89e";
-    ctx.fillRect(584, 412, 13, 26);
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = "#52f7b6";
+    ctx.fillRect(722, 412, 15, 28);
     ctx.restore();
 
-    // Bottom terminal / build output strip
-    ctx.fillStyle = "rgba(6, 14, 30, 0.72)";
-    ctx.fillRect(46, 628, s - 92, 264);
-    ctx.strokeStyle = "rgba(52, 232, 158, 0.48)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(46, 628, s - 92, 264);
+    // Translucent bottom terminal / build output pane
+    ctx.fillStyle = "rgba(6, 16, 36, 0.54)";
+    ctx.fillRect(46, 632, s - 92, 266);
+    ctx.strokeStyle = "rgba(82, 247, 182, 0.68)";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(46, 632, s - 92, 266);
 
     const termLines = [
-      { txt: "$ vergecraft build --workflow=core --target=v0.1", col: "#38bdf8" },
-      { txt: "✓ parsed founder spec  [12ms]", col: "#34e89e" },
-      { txt: "✓ generated 3D runtime + API routes  [148ms]", col: "#34e89e" },
-      { txt: "✓ SHIPPED V0.1 READY -> 5-7 DAYS", col: "#facc15" },
+      { txt: "$ vergecraft build --workflow=core --target=v0.1", col: "#7dd3fc" },
+      { txt: "✓ parsed founder spec  [12ms]", col: "#52f7b6" },
+      { txt: "✓ generated 3D runtime + API routes  [148ms]", col: "#52f7b6" },
+      { txt: "✓ SHIPPED V0.1 READY -> 5-7 DAYS", col: "#fde047" },
     ];
-    ctx.font = "600 23px 'JetBrains Mono', monospace";
+    ctx.font = "700 25px 'JetBrains Mono', monospace";
     termLines.forEach((line, i) => {
-      const y = 682 + i * 52;
+      const y = 688 + i * 54;
       ctx.save();
       ctx.shadowColor = line.col;
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = 18;
       ctx.fillStyle = line.col;
-      ctx.fillText(line.txt, 74, y);
+      ctx.fillText(line.txt, 70, y);
       ctx.restore();
     });
   }, true);

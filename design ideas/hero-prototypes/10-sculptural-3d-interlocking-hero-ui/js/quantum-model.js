@@ -70,7 +70,7 @@ export function createQuantumComputer3D(THREE, tex) {
   const hudMat = new THREE.MeshBasicMaterial({
     map: tex.hudTex,
     transparent: true,
-    opacity: 0.86,
+    opacity: 0.95,
     blending: THREE.NormalBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
@@ -111,22 +111,22 @@ export function createQuantumComputer3D(THREE, tex) {
   // 3. Curved Translucent Holographic HUD Visor Screens
   const hudGroup = new THREE.Group();
   const hudArc1 = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.42, 2.42, 1.08, 48, 1, true, Math.PI * 0.68, Math.PI * 0.64),
+    new THREE.CylinderGeometry(2.42, 2.42, 1.22, 48, 1, true, Math.PI * 0.68, Math.PI * 0.64),
     hudMat
   );
-  hudArc1.position.y = 0.76;
+  hudArc1.position.y = 0.84;
 
   const hudArc2 = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.62, 2.62, 0.76, 40, 1, true, -Math.PI * 0.42, Math.PI * 0.36),
+    new THREE.CylinderGeometry(2.62, 2.62, 0.88, 40, 1, true, -Math.PI * 0.42, Math.PI * 0.36),
     hudMat
   );
-  hudArc2.position.y = 0.58;
+  hudArc2.position.y = 0.68;
 
   const hudArc3 = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.56, 2.56, 0.72, 40, 1, true, Math.PI * 0.14, Math.PI * 0.32),
+    new THREE.CylinderGeometry(2.56, 2.56, 0.84, 40, 1, true, Math.PI * 0.14, Math.PI * 0.32),
     hudMat
   );
-  hudArc3.position.y = 0.54;
+  hudArc3.position.y = 0.64;
 
   hudGroup.add(hudArc1, hudArc2, hudArc3);
   root.add(hudGroup);
